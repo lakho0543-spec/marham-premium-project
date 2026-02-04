@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Prescriptions | Marham AI Pro Max+++</title>
+    
+    <!-- Premium Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind with Premium Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'montserrat': ['Montserrat', 'sans-serif']
+                    },
+                    colors: {
+                        'primary': '#6366f1',
+                        'primary-dark': '#4f46e5',
+                        'secondary': '#8b5cf6',
+                        'secondary-dark': '#7c3aed',
+                        'accent': '#ec4899',
+                        'success': '#10b981',
+                        'warning': '#f59e0b',
+                        'danger': '#ef4444'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'gradient-xy': 'gradient-xy 15s ease infinite',
+                        'slide-in': 'slideIn 0.5s ease-out',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Premium CSS -->
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+        }
+        
+        .quantum-card {
+            background: linear-gradient(135deg, rgba(30, 30, 40, 0.8), rgba(20, 20, 30, 0.9));
+            border: 2px solid;
+            border-image: linear-gradient(45deg, #6366f1, #8b5cf6, #ec4899) 1;
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.15);
+        }
+        
+        .cyber-border {
+            position: relative;
+            border: 2px solid transparent;
+            background: linear-gradient(45deg, rgba(30, 30, 40, 0.95), rgba(20, 20, 30, 0.95)) padding-box,
+                        linear-gradient(45deg, #00d2ff, #3a7bd5, #00d2ff) border-box;
+            background-size: 300% 300%;
+            animation: gradient-xy 3s ease infinite;
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .glow-effect:hover {
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.5);
+        }
+        
+        .pulse-ring {
+            position: relative;
+        }
+        
+        .pulse-ring::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            border: 2px solid currentColor;
+            animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        @keyframes gradient-xy {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            100% { transform: scale(1.1); opacity: 0; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .animate-slideIn {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        /* Prescription Card Styles */
+        .prescription-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prescription-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-active { 
+            background: linear-gradient(45deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+        }
+        
+        .status-completed { 
+            background: linear-gradient(45deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.1));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #a78bfa;
+        }
+        
+        .status-expired { 
+            background: linear-gradient(45deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1));
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+        }
+        
+        /* Action Buttons */
+        .action-btn {
+            padding: 12px 24px;
+            border-radius: 16px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .action-btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+        
+        .action-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+        
+        .action-btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .action-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* Tab Styles */
+        .premium-tab {
+            padding: 12px 24px;
+            border-radius: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .premium-tab.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.1));
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+        }
+        
+        .tab-badge {
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .premium-tab.active .tab-badge {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+        }
+        
+        /* Loading Spinner */
+        .quantum-spinner {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .quantum-spinner::before,
+        .quantum-spinner::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+        }
+        
+        .quantum-spinner::before {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, transparent 33%, #6366f1 66%, #8b5cf6 100%);
+            animation: spin 1s linear infinite;
+        }
+        
+        .quantum-spinner::after {
+            width: 85%;
+            height: 85%;
+            top: 7.5%;
+            left: 7.5%;
+            background: rgba(30, 30, 40, 0.95);
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-white">
+    <div class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-950 to-black">
+        <!-- Loading Screen -->
+        <div id="loadingScreen" class="fixed inset-0 bg-gray-900 flex flex-col items-center justify-center z-50">
+            <div class="quantum-spinner mb-4"></div>
+            <p class="text-lg font-medium">Loading Prescriptions Pro+++</p>
+            <p id="loadingMessage" class="text-sm text-gray-400 mt-2">Initializing quantum system...</p>
+        </div>
+
+        <!-- Main Content (hidden until loaded) -->
+        <div id="mainContent" class="hidden">
+            <div class="container mx-auto px-4 py-8">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12">
+                    <div class="mb-6 md:mb-0">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-2xl shadow-purple-500/20 pulse-ring">
+                                <i class="fas fa-prescription-bottle-alt text-2xl text-white"></i>
+                            </div>
+                            <div>
+                                <h1 class="text-4xl font-bold font-montserrat bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                                    PRESCRIPTIONS <span class="text-white">PRO+++</span>
+                                </h1>
+                                <p class="text-gray-400 mt-1">Premium Medication Management System</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-3">
+                        <a href="../dashboard/patient-dashboard.html" class="action-btn action-btn-secondary">
+                            <i class="fas fa-arrow-left mr-2"></i> Dashboard
+                        </a>
+                        <button onclick="prescriptionsManager.requestRefill()" class="action-btn action-btn-primary">
+                            <i class="fas fa-redo mr-2"></i> Request Refill
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    <!-- Left Column: Stats & Filters -->
+                    <div class="lg:col-span-1 space-y-8">
+                        <!-- Premium Stats -->
+                        <div class="quantum-card rounded-3xl p-8">
+                            <h2 class="text-xl font-bold font-montserrat mb-8">PRESCRIPTION ANALYTICS</h2>
+                            <div class="space-y-6">
+                                <div class="stat-card p-5 rounded-2xl bg-gradient-to-br from-gray-900/50 to-gray-800/30 border border-gray-700/50">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <p class="text-gray-400 text-sm font-medium mb-1">ACTIVE PRESCRIPTIONS</p>
+                                            <p id="activeCount" class="text-3xl font-bold text-green-400">0</p>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/10 flex items-center justify-center">
+                                            <i class="fas fa-heartbeat text-green-400 text-lg"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card p-5 rounded-2xl bg-gradient-to-br from-gray-900/50 to-gray-800/30 border border-gray-700/50">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <p class="text-gray-400 text-sm font-medium mb-1">TOTAL MEDICATIONS</p>
+                                            <p id="totalCount" class="text-3xl font-bold text-purple-400">0</p>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 to-pink-500/10 flex items-center justify-center">
+                                            <i class="fas fa-capsules text-purple-400 text-lg"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card p-5 rounded-2xl bg-gradient-to-br from-gray-900/50 to-gray-800/30 border border-gray-700/50">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <p class="text-gray-400 text-sm font-medium mb-1">REFILLS REMAINING</p>
+                                            <p id="refillsCount" class="text-3xl font-bold text-blue-400">0</p>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/10 flex items-center justify-center">
+                                            <i class="fas fa-redo text-blue-400 text-lg"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card p-5 rounded-2xl bg-gradient-to-br from-gray-900/50 to-gray-800/30 border border-gray-700/50">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <p class="text-gray-400 text-sm font-medium mb-1">NEXT REFILL</p>
+                                            <p id="nextRefill" class="text-3xl font-bold text-cyan-400">N/A</p>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-teal-500/10 flex items-center justify-center">
+                                            <i class="fas fa-calendar-alt text-cyan-400 text-lg"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Filters -->
+                        <div class="glass-card p-8">
+                            <h2 class="text-xl font-bold font-montserrat mb-8">QUANTUM FILTERS</h2>
+                            <div class="space-y-4">
+                                <!-- Status Filter -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-400 mb-3">STATUS</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center p-3 rounded-xl bg-gray-900/30 hover:bg-gray-800/30 cursor-pointer transition">
+                                            <input type="checkbox" id="filterActive" class="mr-3 w-5 h-5 rounded bg-gray-800 border-gray-700 text-blue-500" checked>
+                                            <span class="text-sm flex items-center">
+                                                <div class="w-2 h-2 rounded-full bg-green-500 mr-2"></div>
+                                                Active
+                                            </span>
+                                        </label>
+                                        <label class="flex items-center p-3 rounded-xl bg-gray-900/30 hover:bg-gray-800/30 cursor-pointer transition">
+                                            <input type="checkbox" id="filterCompleted" class="mr-3 w-5 h-5 rounded bg-gray-800 border-gray-700 text-blue-500">
+                                            <span class="text-sm flex items-center">
+                                                <div class="w-2 h-2 rounded-full bg-purple-500 mr-2"></div>
+                                                Completed
+                                            </span>
+                                        </label>
+                                        <label class="flex items-center p-3 rounded-xl bg-gray-900/30 hover:bg-gray-800/30 cursor-pointer transition">
+                                            <input type="checkbox" id="filterExpired" class="mr-3 w-5 h-5 rounded bg-gray-800 border-gray-700 text-blue-500">
+                                            <span class="text-sm flex items-center">
+                                                <div class="w-2 h-2 rounded-full bg-red-500 mr-2"></div>
+                                                Expired
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Medication Type -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-400 mb-2">MEDICATION TYPE</label>
+                                    <select id="filterType" class="w-full px-4 py-3 rounded-xl bg-gray-900/50 border border-gray-700/50 text-white focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20">
+                                        <option value="">All Types</option>
+                                        <option>Tablets/Pills</option>
+                                        <option>Liquid/Syrup</option>
+                                        <option>Injections</option>
+                                        <option>Cream/Ointment</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Date Range -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-400 mb-2">DATE RANGE</label>
+                                    <div class="space-y-2">
+                                        <input type="date" id="filterFrom" class="w-full px-4 py-3 rounded-xl bg-gray-900/50 border border-gray-700/50 text-white focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20">
+                                        <input type="date" id="filterTo" class="w-full px-4 py-3 rounded-xl bg-gray-900/50 border border-gray-700/50 text-white focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20">
+                                    </div>
+                                </div>
+                                
+                                <!-- Action Buttons -->
+                                <div class="pt-4 space-y-3">
+                                    <button onclick="prescriptionsManager.applyFilters()" class="w-full action-btn action-btn-primary py-4">
+                                        <i class="fas fa-filter mr-2"></i> Apply Filters
+                                    </button>
+                                    <button onclick="prescriptionsManager.clearFilters()" class="w-full action-btn action-btn-secondary py-4">
+                                        <i class="fas fa-times mr-2"></i> Clear Filters
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Actions -->
+                        <div class="cyber-border rounded-3xl p-8">
+                            <h2 class="text-xl font-bold font-montserrat mb-8">QUANTUM ACTIONS</h2>
+                            <div class="space-y-4">
+                                <button onclick="prescriptionsManager.requestRefill()" class="w-full action-btn action-btn-primary py-4 text-lg font-semibold">
+                                    <i class="fas fa-redo mr-2"></i> REQUEST REFILL
+                                </button>
+                                <button onclick="prescriptionsManager.downloadAll()" class="w-full action-btn action-btn-secondary py-4 font-medium">
+                                    <i class="fas fa-download mr-2"></i> EXPORT DATA
+                                </button>
+                                <button onclick="prescriptionsManager.printAll()" class="w-full action-btn action-btn-secondary py-4 font-medium">
+                                    <i class="fas fa-print mr-2"></i> PRINT ALL
+                                </button>
+                                <button onclick="prescriptionsManager.setupReminders()" class="w-full action-btn action-btn-secondary py-4 font-medium">
+                                    <i class="fas fa-bell mr-2"></i> REMINDERS
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Prescriptions -->
+                    <div class="lg:col-span-3">
+                        <!-- Premium Tabs -->
+                        <div class="flex gap-3 mb-8 overflow-x-auto pb-4">
+                            <button onclick="prescriptionsManager.switchTab('active')" 
+                                    id="tabActive"
+                                    class="premium-tab active">
+                                <i class="fas fa-bolt mr-2"></i> ACTIVE
+                                <span id="activeBadge" class="tab-badge ml-2">0</span>
+                            </button>
+                            <button onclick="prescriptionsManager.switchTab('past')" 
+                                    id="tabPast"
+                                    class="premium-tab">
+                                <i class="fas fa-history mr-2"></i> HISTORY
+                                <span id="pastBadge" class="tab-badge ml-2">0</span>
+                            </button>
+                            <button onclick="prescriptionsManager.switchTab('all')" 
+                                    id="tabAll"
+                                    class="premium-tab">
+                                <i class="fas fa-layer-group mr-2"></i> ALL
+                            </button>
+                        </div>
+                        
+                        <!-- Active Prescriptions (Default Tab) -->
+                        <div id="tabContentActive" class="tab-content">
+                            <div class="glass-card p-8">
+                                <div class="flex justify-between items-center mb-8">
+                                    <h2 class="text-2xl font-bold font-montserrat">ACTIVE PRESCRIPTIONS</h2>
+                                    <div class="flex gap-4">
+                                        <div class="relative">
+                                            <input type="text" 
+                                                   placeholder="Search active..." 
+                                                   id="searchActive"
+                                                   class="pl-10 pr-4 py-3 rounded-xl bg-gray-900/50 border border-gray-700/50 focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20 w-64">
+                                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+                                        </div>
+                                        <button onclick="prescriptionsManager.applyFilters()" class="w-12 h-12 rounded-xl bg-gradient-to-br from-gray-900/50 to-gray-800/30 border border-gray-700/50 flex items-center justify-center hover:bg-gray-800/50 transition-all duration-300">
+                                            <i class="fas fa-filter"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div id="activePrescriptionsList" class="space-y-6">
+                                    <!-- Prescriptions will be loaded here -->
+                                    <div class="text-center py-16">
+                                        <div class="quantum-spinner mb-4"></div>
+                                        <p class="text-gray-400 font-medium">Loading active prescriptions...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Other Tabs (Hidden by default) -->
+                        <div id="tabContentPast" class="tab-content" style="display: none;">
+                            <div class="glass-card p-8">
+                                <div class="flex justify-between items-center mb-8">
+                                    <h2 class="text-2xl font-bold font-montserrat">PRESCRIPTION HISTORY</h2>
+                                    <div class="text-gray-400 font-medium">Last 90 Days</div>
+                                </div>
+                                
+                                <div id="pastPrescriptionsList" class="space-y-6">
+                                    <!-- Past prescriptions will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="tabContentAll" class="tab-content" style="display: none;">
+                            <div class="glass-card p-8">
+                                <div class="flex justify-between items-center mb-8">
+                                    <h2 class="text-2xl font-bold font-montserrat">ALL PRESCRIPTIONS</h2>
+                                    <div class="flex items-center gap-4">
+                                        <div class="relative">
+                                            <input type="text" 
+                                                   placeholder="Search all..." 
+                                                   id="searchAll"
+                                                   class="pl-10 pr-4 py-3 rounded-xl bg-gray-900/50 border border-gray-700/50 focus:outline-none focus:border-blue-500/50 focus:ring-2 focus:ring-blue-500/20 w-64">
+                                            <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+                                        </div>
+                                        <button onclick="prescriptionsManager.downloadAll()" class="action-btn action-btn-primary">
+                                            <i class="fas fa-download mr-2"></i> EXPORT ALL
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div id="allPrescriptionsList" class="space-y-6">
+                                    <!-- All prescriptions will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Prescription Details (Expanded View) -->
+                        <div id="prescriptionDetails" class="glass-card p-8 mt-8" style="display: none;">
+                            <!-- Details will be loaded here -->
+                        </div>
+                        
+                        <!-- No Prescriptions Message -->
+                        <div id="noPrescriptionsMessage" class="glass-card text-center p-16 mt-8" style="display: none;">
+                            <div class="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-gray-700 flex items-center justify-center">
+                                <i class="fas fa-prescription-bottle-alt text-5xl text-gray-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold font-montserrat mb-4">NO PRESCRIPTIONS FOUND</h3>
+                            <p class="text-gray-400 text-lg mb-8 max-w-md mx-auto">
+                                You don't have any prescriptions yet. Visit a doctor to get your first prescription.
+                            </p>
+                            <a href="doctor-search.html" class="action-btn action-btn-primary px-8 py-4 text-lg">
+                                <i class="fas fa-search mr-2"></i> FIND DOCTORS
+                            </a>
+                        </div>
+                        
+                        <!-- Refill Reminders -->
+                        <div id="refillReminders" class="cyber-border rounded-3xl p-8 mt-8" style="display: none;">
+                            <div class="flex items-center justify-between mb-8">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center">
+                                        <i class="fas fa-bell text-blue-400 text-xl"></i>
+                                        <div class="pulse-ring"></div>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold font-montserrat mb-2">REFILL REMINDERS</h3>
+                                        <p class="text-gray-300">Medications running low</p>
+                                    </div>
+                                </div>
+                                <button onclick="prescriptionsManager.setupReminders()" class="text-blue-400 hover:text-blue-300 text-sm">
+                                    <i class="fas fa-cog mr-1"></i> Manage
+                                </button>
+                            </div>
+                            
+                            <div id="remindersList" class="space-y-4">
+                                <!-- Reminders will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer Stats -->
+                <div class="mt-16 pt-8 border-t border-gray-800/50">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <p class="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">100%</p>
+                            <p class="text-gray-400 text-sm mt-2">MEDICATION ADHERENCE</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">24/7</p>
+                            <p class="text-gray-400 text-sm mt-2">PHARMACY ACCESS</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">30 min</p>
+                            <p class="text-gray-400 text-sm mt-2">AVG. REFILL TIME</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">100%</p>
+                            <p class="text-gray-400 text-sm mt-2">SAFE & SECURE</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/core.js"></script>
+    <script src="../js/auth.js"></script>
+    
+    <!-- Prescriptions JavaScript -->
+    <script src="../js/prescriptions.js"></script>
+    
+    <script>
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // Update loading message
+                document.getElementById('loadingMessage').textContent = 'Authenticating...';
+                
+                // Check authentication (same as appointments page)
+                const user = window.MarhamAI?.requireAuth ? window.MarhamAI.requireAuth() : null;
+                
+                if (!user) {
+                    // Show auth error
+                    document.getElementById('loadingScreen').innerHTML = `
+                        <div class="text-center p-8 max-w-md">
+                            <i class="fas fa-exclamation-circle text-4xl text-yellow-500 mb-4"></i>
+                            <h2 class="text-2xl font-bold mb-2">Authentication Required</h2>
+                            <p class="text-gray-300 mb-6">Please login to access your prescriptions</p>
+                            <div class="space-y-3">
+                                <button onclick="window.location.href='../login.html'" class="action-btn action-btn-primary w-full">
+                                    <i class="fas fa-sign-in-alt mr-2"></i> Go to Login
+                                </button>
+                                <button onclick="window.location.href='../dashboard/patient-dashboard.html'" class="action-btn action-btn-secondary w-full">
+                                    <i class="fas fa-home mr-2"></i> Back to Dashboard
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Update loading message
+                document.getElementById('loadingMessage').textContent = `Welcome back, ${user.name || user.email}`;
+                
+                // Initialize Supabase if available
+                if (!window.supabase && window.supabaseConfig) {
+                    window.supabase = createClient(
+                        window.supabaseConfig.supabaseUrl,
+                        window.supabaseConfig.supabaseKey
+                    );
+                }
+                
+                // Wait a moment for everything to load
+                setTimeout(async () => {
+                    try {
+                        // Load prescriptions manager
+                        if (!window.prescriptionsManager) {
+                            // If scripts failed to load, create a simple manager
+                            console.log('Creating prescriptions manager...');
+                            window.prescriptionsManager = {
+                                switchTab: function(tab) {
+                                    // Simple tab switching
+                                    const tabs = ['Active', 'Past', 'All'];
+                                    tabs.forEach(t => {
+                                        const content = document.getElementById(`tabContent${t}`);
+                                        const tabBtn = document.getElementById(`tab${t}`);
+                                        if (content) content.style.display = t === tab ? 'block' : 'none';
+                                        if (tabBtn) tabBtn.classList.toggle('active', t === tab);
+                                    });
+                                },
+                                applyFilters: function() {
+                                    alert('Filters applied!');
+                                },
+                                clearFilters: function() {
+                                    alert('Filters cleared!');
+                                },
+                                requestRefill: function() {
+                                    alert('Refill request feature coming soon!');
+                                },
+                                downloadAll: function() {
+                                    alert('Download feature coming soon!');
+                                },
+                                printAll: function() {
+                                    window.print();
+                                },
+                                setupReminders: function() {
+                                    alert('Reminder settings feature coming soon!');
+                                }
+                            };
+                        }
+                        
+                        // Show main content
+                        document.getElementById('loadingScreen').style.display = 'none';
+                        document.getElementById('mainContent').classList.remove('hidden');
+                        
+                        // Add animations
+                        document.getElementById('mainContent').classList.add('animate-slideIn');
+                        
+                        // Initialize prescriptions manager
+                        if (window.prescriptionsManager && window.prescriptionsManager.initialize) {
+                            await window.prescriptionsManager.initialize();
+                        }
+                        
+                    } catch (error) {
+                        console.error('Initialization error:', error);
+                        document.getElementById('loadingScreen').innerHTML = `
+                            <div class="text-center p-8">
+                                <i class="fas fa-exclamation-triangle text-4xl text-red-500 mb-4"></i>
+                                <h2 class="text-2xl font-bold mb-2">Initialization Error</h2>
+                                <p class="text-gray-300 mb-6">${error.message}</p>
+                                <button onclick="window.location.reload()" class="action-btn action-btn-primary">
+                                    <i class="fas fa-redo mr-2"></i> Try Again
+                                </button>
+                            </div>
+                        `;
+                    }
+                }, 1000);
+                
+            } catch (error) {
+                console.error('Page loading error:', error);
+                document.getElementById('loadingScreen').innerHTML = `
+                    <div class="text-center p-8">
+                        <i class="fas fa-exclamation-triangle text-4xl text-red-500 mb-4"></i>
+                        <h2 class="text-2xl font-bold mb-2">Page Load Error</h2>
+                        <p class="text-gray-300 mb-6">${error.message}</p>
+                        <button onclick="window.location.reload()" class="action-btn action-btn-primary">
+                            <i class="fas fa-redo mr-2"></i> Reload Page
+                        </button>
+                    </div>
+                `;
+            }
+        });
+
+        // Simple notification system (matches appointments page)
+        window.MarhamAI = window.MarhamAI || {
+            showNotification: function(message, type = 'info') {
+                console.log(`[${type.toUpperCase()}] ${message}`);
+                // Create a simple notification
+                const notification = document.createElement('div');
+                notification.className = `fixed top-4 right-4 p-4 rounded-lg z-50 ${type === 'error' ? 'bg-red-500' : type === 'success' ? 'bg-green-500' : 'bg-blue-500'}`;
+                notification.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-${type === 'error' ? 'exclamation-circle' : type === 'success' ? 'check-circle' : 'info-circle'} mr-2"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+                document.body.appendChild(notification);
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            },
+            
+            requireAuth: function() {
+                // Try to get user from localStorage/sessionStorage
+                const userData = localStorage.getItem('marhamai_user') || 
+                                sessionStorage.getItem('marhamai_user') ||
+                                localStorage.getItem('user') ||
+                                sessionStorage.getItem('user');
+                
+                if (userData) {
+                    try {
+                        return JSON.parse(userData);
+                    } catch (e) {
+                        console.error('Error parsing user data:', e);
+                    }
+                }
+                
+                // If no user found, show notification and redirect
+                this.showNotification('Please login first', 'error');
+                setTimeout(() => {
+                    window.location.href = '../login.html';
+                }, 1500);
+                
+                return null;
+            }
+        };
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Ctrl/Cmd + F: Search
+            if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                e.preventDefault();
+                const searchInput = document.querySelector('input[type="text"]');
+                if (searchInput) searchInput.focus();
+            }
+            // Escape: Close details
+            if (e.key === 'Escape') {
+                const details = document.getElementById('prescriptionDetails');
+                if (details) details.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Care System</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(16, 185, 129, 0.1) 50%, rgba(245, 158, 11, 0.1) 100%);
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 50%;
+            animation: particleFloat 15s linear infinite;
+        }
+        
+        .feature-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="glass-dark fixed w-full z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-premium rounded-xl flex items-center justify-center animate-float">
+                        <i class="fas fa-heartbeat text-xl text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold gradient-text">Marham AI</h1>
+                        <p class="text-xs text-gray-400">Ultra Premium Pro Max+++</p>
+                    </div>
+                </a>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#features" class="text-gray-300 hover:text-white transition-colors">Features</a>
+                    <a href="#how-it-works" class="text-gray-300 hover:text-white transition-colors">How It Works</a>
+                    <a href="#testimonials" class="text-gray-300 hover:text-white transition-colors">Testimonials</a>
+                    <a href="#pricing" class="text-gray-300 hover:text-white transition-colors">Pricing</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="login.html" class="btn-outline">Login</a>
+                    <a href="register.html" class="btn-primary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-32 pb-20 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto text-center">
+                <div class="inline-flex items-center px-4 py-2 bg-primary/20 text-primary rounded-full text-sm mb-6 animate-pulse">
+                    <i class="fas fa-crown mr-2"></i>
+                    <span>Ultra Premium Pro Max+++ Edition</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-black mb-6">
+                    <span class="gradient-text">Revolutionizing</span><br>
+                    <span class="text-white">Healthcare with AI</span>
+                </h1>
+                
+                <p class="text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">
+                    Connect with verified doctors, get AI-powered symptom analysis, and manage your health 
+                    with our premium healthcare platform.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-6 justify-center mb-16">
+                    <a href="register.html" class="btn-primary text-lg px-8 py-4">
+                        <i class="fas fa-user-plus mr-2"></i>Join as Patient
+                    </a>
+                    <a href="register-doctor.html" class="btn-secondary text-lg px-8 py-4">
+                        <i class="fas fa-user-md mr-2"></i>Join as Doctor
+                    </a>
+                    <button data-demo-login="patient" class="btn-outline text-lg px-8 py-4">
+                        <i class="fas fa-play mr-2"></i>Try Demo
+                    </button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                    <div class="premium-card p-6 text-center">
+                        <div class="text-3xl font-bold gradient-text mb-2">500+</div>
+                        <div class="text-gray-400">Verified Doctors</div>
+                    </div>
+                    <div class="premium-card p-6 text-center">
+                        <div class="text-3xl font-bold gradient-text-secondary mb-2">10K+</div>
+                        <div class="text-gray-400">Patients Served</div>
+                    </div>
+                    <div class="premium-card p-6 text-center">
+                        <div class="text-3xl font-bold gradient-text-premium mb-2">99.8%</div>
+                        <div class="text-gray-400">Satisfaction Rate</div>
+                    </div>
+                    <div class="premium-card p-6 text-center">
+                        <div class="text-3xl font-bold gradient-text-neon mb-2">24/7</div>
+                        <div class="text-gray-400">AI Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Animated Particles -->
+        <div id="particles-container"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-dark-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">Premium Features</span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Experience healthcare like never before with our cutting-edge features
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card premium-card p-8">
+                    <div class="w-16 h-16 bg-gradient-premium rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-robot text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">AI Symptom Checker</h3>
+                    <p class="text-gray-400 mb-6">
+                        Get instant AI-powered analysis of your symptoms and personalized recommendations.
+                    </p>
+                    <a href="features/ai-symptom-checker.html" class="text-primary hover:text-primary-dark">
+                        Try Now <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card premium-card p-8">
+                    <div class="w-16 h-16 bg-gradient-primary rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-search text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Smart Doctor Search</h3>
+                    <p class="text-gray-400 mb-6">
+                        Find the perfect doctor based on symptoms, location, ratings, and availability.
+                    </p>
+                    <a href="features/doctor-search.html" class="text-primary hover:text-primary-dark">
+                        Find Doctors <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card premium-card p-8">
+                    <div class="w-16 h-16 bg-gradient-secondary rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-video text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Video Consultations</h3>
+                    <p class="text-gray-400 mb-6">
+                        Connect with doctors via secure HD video calls from the comfort of your home.
+                    </p>
+                    <a href="#consultations" class="text-primary hover:text-primary-dark">
+                        Learn More <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card premium-card p-8">
+                    <div class="w-16 h-16 bg-gradient-neon rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-prescription text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Digital Prescriptions</h3>
+                    <p class="text-gray-400 mb-6">
+                        Get digital prescriptions that you can share with pharmacies instantly.
+                    </p>
+                    <a href="features/prescriptions.html" class="text-primary hover:text-primary-dark">
+                        View Samples <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card premium-card p-8">
+                    <div class="w-16 h-16 bg-gradient-galaxy rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Health Analytics</h3>
+                    <p class="text-gray-400 mb-6">
+                        Track your health metrics and get insights with beautiful analytics dashboards.
+                    </p>
+                    <a href="#analytics" class="text-primary hover:text-primary-dark">
+                        See Demo <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card premium-card p-8">
+                    <div class="w-16 h-16 bg-gradient-premium rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Military-Grade Security</h3>
+                    <p class="text-gray-400 mb-6">
+                        Your health data is protected with bank-level encryption and privacy controls.
+                    </p>
+                    <a href="#security" class="text-primary hover:text-primary-dark">
+                        Security Details <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">How It Works</span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Three simple steps to better healthcare
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Step 1 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-premium rounded-2xl flex items-center justify-center mx-auto mb-6 animate-float">
+                        <span class="text-3xl font-bold text-white">1</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Describe Symptoms</h3>
+                    <p class="text-gray-400">
+                        Use our AI symptom checker or search for specific doctors based on your needs.
+                    </p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-6 animate-float" style="animation-delay: 0.5s">
+                        <span class="text-3xl font-bold text-white">2</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Book Appointment</h3>
+                    <p class="text-gray-400">
+                        Choose from available slots and book instantly with your preferred doctor.
+                    </p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-secondary rounded-2xl flex items-center justify-center mx-auto mb-6 animate-float" style="animation-delay: 1s">
+                        <span class="text-3xl font-bold text-white">3</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Get Treatment</h3>
+                    <p class="text-gray-400">
+                        Attend consultation, get diagnosis, prescriptions, and follow-up care.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-dark-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">What Our Users Say</span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Join thousands of satisfied patients and doctors experiencing premium healthcare
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                <!-- Testimonial 1 -->
+                <div class="premium-card p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-premium rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">Sarah Johnson</h4>
+                            <p class="text-primary text-sm">Chronic Condition Patient</p>
+                        </div>
+                        <div class="ml-auto">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 italic mb-4">
+                        "Marham AI has completely transformed how I manage my diabetes. The AI symptom checker caught early signs I missed, and my doctor was able to adjust my treatment immediately."
+                    </p>
+                    <div class="text-sm text-gray-400">
+                        <i class="fas fa-heart text-red-500 mr-2"></i>
+                        Saved from complications
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">Premium Pricing Plans</span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Choose the perfect plan for your healthcare needs. All plans include our core AI features.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Basic Plan -->
+                <div class="premium-card p-8 relative">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-gray-800 text-gray-300 px-4 py-1 rounded-full text-sm">BASIC</span>
+                    </div>
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-4">Free</h3>
+                        <div class="mb-6">
+                            <span class="text-5xl font-bold">$0</span>
+                            <span class="text-gray-400">/month</span>
+                        </div>
+                        <p class="text-gray-400">Perfect for occasional healthcare needs</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>AI Symptom Checker (Limited)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Doctor Search & Profiles</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>2 Video Consultations/Month</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times text-red-500 mr-3"></i>
+                            <span>Digital Prescriptions</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times text-red-500 mr-3"></i>
+                            <span>Health Analytics Dashboard</span>
+                        </li>
+                        <li class="flex items-center text-gray-500">
+                            <i class="fas fa-times text-red-500 mr-3"></i>
+                            <span>Priority Support</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="register.html" class="btn-outline w-full text-center block">
+                        Get Started Free
+                    </a>
+                </div>
+                
+                <!-- Pro Plan (Featured) -->
+                <div class="premium-card p-8 relative border-2 border-primary transform scale-105">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-gradient-primary text-white px-4 py-1 rounded-full text-sm">POPULAR</span>
+                    </div>
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-4">Pro Max++</h3>
+                        <div class="mb-6">
+                            <span class="text-5xl font-bold">$29</span>
+                            <span class="text-gray-400">/month</span>
+                        </div>
+                        <p class="text-gray-400">For individuals & families</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Unlimited AI Symptom Analysis</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>10 Video Consultations/Month</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Digital Prescriptions & Records</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Advanced Health Analytics</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Medicine Delivery Discounts</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Priority 24/7 Support</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="register.html" class="btn-primary w-full text-center block">
+                        Start 14-Day Free Trial
+                    </a>
+                    <p class="text-center text-gray-400 text-sm mt-3">
+                        Billed annually: $290 ($24/mo)
+                    </p>
+                </div>
+                
+                <!-- Family Plan -->
+                <div class="premium-card p-8 relative">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-gray-800 text-gray-300 px-4 py-1 rounded-full text-sm">FAMILY</span>
+                    </div>
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-4">Ultra Premium</h3>
+                        <div class="mb-6">
+                            <span class="text-5xl font-bold">$79</span>
+                            <span class="text-gray-400">/month</span>
+                        </div>
+                        <p class="text-gray-400">For up to 6 family members</p>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Everything in Pro Max++</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>6 Family Member Accounts</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Unlimited Video Consultations</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Family Health Dashboard</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Annual Health Checkups</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-3"></i>
+                            <span>Dedicated Health Advisor</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="register.html" class="btn-outline w-full text-center block">
+                        Get Family Plan
+                    </a>
+                    <p class="text-center text-gray-400 text-sm mt-3">
+                        Billed annually: $790 ($66/mo)
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Doctor Pricing -->
+            <div class="mt-20 max-w-4xl mx-auto">
+                <div class="text-center mb-10">
+                    <h3 class="text-3xl font-bold mb-4">
+                        <span class="gradient-text">For Healthcare Professionals</span>
+                    </h3>
+                    <p class="text-xl text-gray-400">
+                        Join our network of premium doctors
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="premium-card p-8">
+                        <h4 class="text-xl font-bold mb-6 flex items-center">
+                            <i class="fas fa-user-md text-primary mr-3"></i>
+                            Doctor Membership
+                        </h4>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold">$99</span>
+                            <span class="text-gray-400">/month</span>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>Professional Profile & Verification</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>AI-Assisted Diagnostic Tools</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>Digital Prescription System</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>Patient Management Dashboard</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>Keep 85% of Consultation Fees</span>
+                            </li>
+                        </ul>
+                        <a href="register-doctor.html" class="btn-primary w-full text-center block">
+                            Join as Doctor
+                        </a>
+                    </div>
+                    
+                    <div class="premium-card p-8">
+                        <h4 class="text-xl font-bold mb-6 flex items-center">
+                            <i class="fas fa-hospital text-primary mr-3"></i>
+                            Clinic/ Hospital Plan
+                        </h4>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold">Custom</span>
+                            <span class="text-gray-400">pricing</span>
+                        </div>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>Multi-Doctor Management</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>Electronic Health Records</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>Billing & Insurance Integration</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>Custom Branding</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-3"></i>
+                                <span>Dedicated Support Team</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="btn-outline w-full text-center block">
+                            Contact Sales
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CTA Section -->
+    <section class="py-20 hero-gradient">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-6">
+                    Ready to Experience <span class="gradient-text">Premium Healthcare?</span>
+                </h2>
+                <p class="text-xl text-gray-300 mb-10">
+                    Join thousands of patients and doctors who trust Marham AI for their healthcare needs.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="register.html" class="btn-primary text-lg px-8 py-4">
+                        <i class="fas fa-user-plus mr-2"></i>Start Free Trial
+                    </a>
+                    <a href="login.html" class="btn-outline text-lg px-8 py-4">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Existing User? Login
+                    </a>
+                </div>
+                <p class="text-gray-400 mt-6">
+                    No credit card required • 14-day free trial • Cancel anytime
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-light py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-premium rounded-xl flex items-center justify-center">
+                            <i class="fas fa-heartbeat text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold gradient-text">Marham AI</h1>
+                            <p class="text-xs text-gray-400">Healthcare Revolutionized</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400">
+                        Connecting patients with doctors through AI-powered healthcare solutions.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">For Patients</h3>
+                    <ul class="space-y-2">
+                        <li><a href="features/ai-symptom-checker.html" class="text-gray-400 hover:text-white">AI Symptom Checker</a></li>
+                        <li><a href="features/doctor-search.html" class="text-gray-400 hover:text-white">Find Doctors</a></li>
+                        <li><a href="features/appointments.html" class="text-gray-400 hover:text-white">My Appointments</a></li>
+                        <li><a href="#pricing" class="text-gray-400 hover:text-white">Pricing</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">For Doctors</h3>
+                    <ul class="space-y-2">
+                        <li><a href="register-doctor.html" class="text-gray-400 hover:text-white">Join as Doctor</a></li>
+                        <li><a href="dashboard/doctor-dashboard.html" class="text-gray-400 hover:text-white">Doctor Dashboard</a></li>
+                        <li><a href="#doctor-features" class="text-gray-400 hover:text-white">Features</a></li>
+                        <li><a href="#earnings" class="text-gray-400 hover:text-white">Earnings</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white">Contact</a></li>
+                        <li><a href="#privacy" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#terms" class="text-gray-400 hover:text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 Marham AI. All rights reserved. | Ultra Premium Pro Max+++ Edition
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <script>
+        // Create animated particles
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            if (!container) return;
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random properties
+                const size = Math.random() * 10 + 5;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}%`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            
+            // Demo login buttons
+            document.querySelectorAll('[data-demo-login]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const role = this.getAttribute('data-demo-login');
+                    window.AuthSystem.demoLogin(role);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

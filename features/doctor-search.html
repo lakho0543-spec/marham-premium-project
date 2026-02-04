@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Doctors | Health Care System</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    
+    <style>
+        .search-gradient {
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.05) 0%, 
+                rgba(16, 185, 129, 0.05) 50%, 
+                rgba(245, 158, 11, 0.05) 100%);
+            min-height: 100vh;
+        }
+        
+        .doctor-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .availability-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .available { background-color: #10b981; }
+        .busy { background-color: #f59e0b; }
+        .offline { background-color: #ef4444; }
+        
+        .filter-card {
+            position: sticky;
+            top: 20px;
+        }
+    </style>
+</head>
+<body class="search-gradient">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
+                        <i class="fas fa-search text-xl text-white"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold gradient-text">Find Doctors</h1>
+                </div>
+                <p class="text-gray-400">Search and book appointments with verified healthcare professionals</p>
+            </div>
+            
+            <div class="flex gap-3 mt-4 md:mt-0">
+                <a href="../dashboard/patient-dashboard.html" class="btn-outline">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+                </a>
+                <button onclick="resetFilters()" class="btn-outline">
+                    <i class="fas fa-redo mr-2"></i> Reset Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- Filters Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="filter-card premium-card p-6">
+                    <h2 class="text-lg font-semibold mb-6">Filters</h2>
+                    
+                    <!-- AI Search -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-400 mb-2">
+                            <i class="fas fa-robot mr-2 text-primary"></i> AI-Powered Search
+                        </label>
+                        <div class="relative">
+                            <input type="text" 
+                                   id="aiSearchInput"
+                                   placeholder="Describe symptoms (e.g., 'headache and fever')"
+                                   class="input-premium pr-10"
+                                   onkeypress="handleAISearchKeyPress(event)">
+                            <button onclick="performAISearch()" 
+                                    class="absolute inset-y-0 right-0 pr-3 flex items-center text-primary">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">Our AI will recommend specialists based on your symptoms</p>
+                    </div>
+                    
+                    <!-- Specialization Filter -->
+                    <div class="mb-6">
+                        <label for="specializationFilter" class="block text-sm font-medium text-gray-400 mb-2">
+                            Specialization
+                        </label>
+                        <select id="specializationFilter" class="input-premium">
+                            <option value="">All Specializations</option>
+                            <option value="Cardiologist">Cardiologist</option>
+                            <option value="Dermatologist">Dermatologist</option>
+                            <option value="Pediatrician">Pediatrician</option>
+                            <option value="Neurologist">Neurologist</option>
+                            <option value="Orthopedic">Orthopedic Surgeon</option>
+                            <option value="Gynecologist">Gynecologist</option>
+                            <option value="Psychiatrist">Psychiatrist</option>
+                            <option value="Dentist">Dentist</option>
+                            <option value="ENT Specialist">ENT Specialist</option>
+                            <option value="Gastroenterologist">Gastroenterologist</option>
+                            <option value="Pulmonologist">Pulmonologist</option>
+                            <option value="General Physician">General Physician</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Location Filter -->
+                    <div class="mb-6">
+                        <label for="locationFilter" class="block text-sm font-medium text-gray-400 mb-2">
+                            Location
+                        </label>
+                        <select id="locationFilter" class="input-premium">
+                            <option value="">All Cities</option>
+                            <option value="Karachi">Karachi</option>
+                            <option value="Lahore">Lahore</option>
+                            <option value="Islamabad">Islamabad</option>
+                            <option value="Rawalpindi">Rawalpindi</option>
+                            <option value="Faisalabad">Faisalabad</option>
+                            <option value="Multan">Multan</option>
+                            <option value="Peshawar">Peshawar</option>
+                            <option value="Quetta">Quetta</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Availability Filter -->
+                    <div class="mb-6">
+                        <label for="availabilityFilter" class="block text-sm font-medium text-gray-400 mb-2">
+                            Availability
+                        </label>
+                        <select id="availabilityFilter" class="input-premium">
+                            <option value="">Any Time</option>
+                            <option value="today">Today</option>
+                            <option value="tomorrow">Tomorrow</option>
+                            <option value="this_week">This Week</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Rating Filter -->
+                    <div class="mb-6">
+                        <label for="ratingFilter" class="block text-sm font-medium text-gray-400 mb-2">
+                            Minimum Rating
+                        </label>
+                        <select id="ratingFilter" class="input-premium">
+                            <option value="0">Any Rating</option>
+                            <option value="4">4+ Stars</option>
+                            <option value="4.5">4.5+ Stars</option>
+                            <option value="5">5 Stars</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Sort By -->
+                    <div class="mb-6">
+                        <label for="sortBy" class="block text-sm font-medium text-gray-400 mb-2">
+                            Sort By
+                        </label>
+                        <select id="sortBy" class="input-premium">
+                            <option value="rating">Highest Rating</option>
+                            <option value="experience">Most Experience</option>
+                            <option value="fee">Lowest Fee</option>
+                            <option value="availability">Earliest Available</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Price Range -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-400 mb-2">
+                            Consultation Fee
+                        </label>
+                        <div class="flex items-center gap-3">
+                            <input type="number" 
+                                   placeholder="Min" 
+                                   class="input-premium w-20"
+                                   value="0">
+                            <span class="text-gray-400">to</span>
+                            <input type="number" 
+                                   placeholder="Max" 
+                                   class="input-premium w-20"
+                                   value="200">
+                        </div>
+                    </div>
+                    
+                    <!-- Apply Filters -->
+                    <button onclick="applyFilters()" class="btn-primary w-full py-3">
+                        <i class="fas fa-filter mr-2"></i> Apply Filters
+                    </button>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="mt-6 premium-card p-6">
+                    <h3 class="text-sm font-semibold mb-4">Search Statistics</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Doctors Found</span>
+                            <span id="doctorCount" class="font-semibold">0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Average Rating</span>
+                            <span class="font-semibold text-accent">4.7</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Average Fee</span>
+                            <span class="font-semibold">$45</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">Response Time</span>
+                            <span class="font-semibold text-success">2.4 hrs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Doctors Grid -->
+            <div class="lg:col-span-3">
+                <!-- AI Recommendations (Initially hidden) -->
+                <div id="aiRecommendations" class="premium-card p-6 mb-6" style="display: none;">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gradient-premium rounded-xl flex items-center justify-center">
+                                <i class="fas fa-robot text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold">AI Recommendations</h3>
+                                <p class="text-sm text-gray-400">Based on your symptoms</p>
+                            </div>
+                        </div>
+                        <span class="badge badge-premium">
+                            <i class="fas fa-brain mr-1"></i> AI Powered
+                        </span>
+                    </div>
+                    <div id="recommendedDoctors" class="space-y-4">
+                        <!-- AI recommended doctors will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Loading State -->
+                <div id="loadingDoctors" class="text-center py-12" style="display: none;">
+                    <div class="loading-spinner loading-spinner-lg mx-auto mb-4"></div>
+                    <p class="text-gray-400">Searching for doctors...</p>
+                    <p class="text-sm text-gray-500 mt-2">Finding the best healthcare professionals for you</p>
+                </div>
+                
+                <!-- No Results -->
+                <div id="noDoctorsFound" class="text-center py-12 premium-card" style="display: none;">
+                    <i class="fas fa-user-md text-4xl text-gray-600 mb-3"></i>
+                    <h3 class="text-lg font-semibold mb-2">No Doctors Found</h3>
+                    <p class="text-gray-400 mb-4">Try adjusting your filters or search criteria</p>
+                    <button onclick="resetFilters()" class="btn-primary">
+                        <i class="fas fa-redo mr-2"></i> Reset Filters
+                    </button>
+                </div>
+                
+                <!-- Doctors Grid -->
+                <div id="doctorsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Doctors will be loaded here -->
+                    <div class="text-center py-12">
+                        <div class="loading-spinner mx-auto mb-4"></div>
+                        <p class="text-gray-400">Loading doctors...</p>
+                    </div>
+                </div>
+                
+                <!-- Load More Button -->
+                <div class="mt-8 text-center">
+                    <button id="loadMoreBtn" 
+                            onclick="loadMoreDoctors()"
+                            class="btn-outline px-8 py-3"
+                            style="display: none;">
+                        <i class="fas fa-plus mr-2"></i> Load More Doctors
+                    </button>
+                </div>
+                
+                <!-- Search Tips -->
+                <div class="mt-8 premium-card p-6">
+                    <h3 class="text-lg font-semibold mb-4">Tips for Finding the Right Doctor</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-star text-primary"></i>
+                            </div>
+                            <h4 class="font-semibold mb-2">Check Reviews</h4>
+                            <p class="text-sm text-gray-400">Read patient reviews and ratings</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-success/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-clock text-success"></i>
+                            </div>
+                            <h4 class="font-semibold mb-2">Availability</h4>
+                            <p class="text-sm text-gray-400">Check doctor's schedule and response time</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-video text-accent"></i>
+                            </div>
+                            <h4 class="font-semibold mb-2">Virtual Consultations</h4>
+                            <p class="text-sm text-gray-400">Many doctors offer online appointments</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Emergency Section -->
+        <div class="mt-8 premium-card p-6 bg-gradient-danger/10 border border-danger/20">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-danger/20 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-phone-alt text-danger text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-danger">Need Immediate Medical Attention?</h3>
+                        <p class="text-gray-400">If this is a medical emergency, please call emergency services immediately</p>
+                    </div>
+                </div>
+                <button class="btn-danger px-6 py-3">
+                    <i class="fas fa-phone mr-2"></i> Call 1122
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/core.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/doctor-search.js"></script>
+    
+    <script>
+        // Handle AI search enter key
+        function handleAISearchKeyPress(event) {
+            if (event.key === 'Enter') {
+                performAISearch();
+            }
+        }
+        
+        // Perform AI search
+        function performAISearch() {
+            const query = document.getElementById('aiSearchInput').value.trim();
+            if (query && window.doctorSearch) {
+                window.doctorSearch.performAISearch(query);
+            }
+        }
+        
+        // Apply filters
+        function applyFilters() {
+            if (window.doctorSearch) {
+                window.doctorSearch.applyFilters();
+            }
+        }
+        
+        // Reset filters
+        function resetFilters() {
+            if (window.doctorSearch) {
+                window.doctorSearch.resetFilters();
+            }
+        }
+        
+        // Load more doctors
+        function loadMoreDoctors() {
+            if (window.doctorSearch) {
+                window.doctorSearch.loadMoreDoctors();
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Require authentication
+            const user = window.MarhamAI.requireAuth('patient');
+            if (!user) {
+                window.location.href = '../login.html';
+            }
+        });
+    </script>
+</body>
+</html>

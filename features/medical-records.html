@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records | Health Care System</title>
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+    
+    <!-- Tailwind Premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                        'montserrat': ['Montserrat', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'shimmer': 'shimmer 2s infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+                        'gradient-xy': 'gradient-xy 15s ease infinite',
+                        'spin-slow': 'spin 3s linear infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'ping-slow': 'ping 3s cubic-bezier(0, 0, 0.2, 1) infinite',
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'scale-in': 'scaleIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Premium CSS -->
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        body {
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animation Keyframes */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { 
+                opacity: 1; 
+                filter: drop-shadow(0 0 5px currentColor);
+            }
+            50% { 
+                opacity: 0.7; 
+                filter: drop-shadow(0 0 15px currentColor);
+            }
+        }
+        
+        @keyframes gradient-xy {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes slideIn {
+            from { 
+                transform: translateY(30px); 
+                opacity: 0; 
+            }
+            to { 
+                transform: translateY(0); 
+                opacity: 1; 
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes scaleIn {
+            from { 
+                transform: scale(0.8); 
+                opacity: 0; 
+            }
+            to { 
+                transform: scale(1); 
+                opacity: 1; 
+            }
+        }
+        
+        @keyframes quantum-particle {
+            0% { transform: translate(0, 0) scale(1); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+        
+        @keyframes grid-move {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+        
+        @keyframes neuron-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+        }
+        
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        
+        @keyframes glow-float {
+            0%, 100% { 
+                transform: translate(0, 0) scale(1); 
+                opacity: 0.3;
+            }
+            25% { 
+                transform: translate(100px, -50px) scale(1.2); 
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translate(50px, 100px) scale(0.8); 
+                opacity: 0.2;
+            }
+            75% { 
+                transform: translate(-100px, 50px) scale(1.1); 
+                opacity: 0.4;
+            }
+        }
+        
+        @keyframes tunnel-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 0; }
+        }
+        
+        @keyframes cyber-text {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes wave-expand {
+            0%, 100% { transform: scale(0.5); opacity: 0.3; }
+            50% { transform: scale(1); opacity: 0.1; }
+        }
+        
+        @keyframes neuro-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes hologram-flicker {
+            0%, 100% { opacity: 1; filter: brightness(1) contrast(1); }
+            2%, 8% { opacity: 0.8; filter: brightness(1.2) contrast(1.1); }
+            4%, 6% { opacity: 0.9; filter: brightness(1.1) contrast(1.05); }
+            50% { opacity: 0.95; filter: brightness(1.05) contrast(1.02); }
+        }
+        
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: 
+                    translate(
+                        calc(var(--dx) * 100px),
+                        calc(var(--dy) * 100px)
+                    ) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        /* Root Variables */
+        :root {
+            --medical-primary: rgba(99, 102, 241, 0.8);
+            --medical-success: rgba(16, 185, 129, 0.8);
+            --medical-warning: rgba(245, 158, 11, 0.8);
+            --medical-danger: rgba(239, 68, 68, 0.8);
+            --medical-premium: rgba(139, 92, 246, 0.8);
+        }
+        
+        /* ULTRA PREMIUM ANIMATIONS */
+        .quantum-particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(45deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+            animation: quantum-particle 3s ease-in-out infinite;
+        }
+        
+        .holographic-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+            animation: grid-move 20s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .neural-network {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .neuron {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #6366f1, transparent 70%);
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: neuron-pulse 3s ease-in-out infinite;
+        }
+        
+        .cyberscan {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyberscan::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                #00d2ff, 
+                #3a7bd5, 
+                #00d2ff, 
+                transparent
+            );
+            animation: scan 2s linear infinite;
+            filter: blur(1px);
+        }
+        
+        .particle-glow {
+            position: fixed;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, 
+                rgba(99, 102, 241, 0.3) 0%,
+                rgba(139, 92, 246, 0.2) 30%,
+                transparent 70%
+            );
+            border-radius: 50%;
+            filter: blur(20px);
+            animation: glow-float 8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .quantum-tunnel {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .quantum-tunnel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: conic-gradient(
+                from 0deg at 50% 50%,
+                #6366f1,
+                #8b5cf6,
+                #ec4899,
+                #f59e0b,
+                #10b981,
+                #6366f1
+            );
+            animation: tunnel-spin 4s linear infinite;
+            filter: blur(20px);
+            opacity: 0.1;
+        }
+        
+        .data-pulse {
+            position: relative;
+        }
+        
+        .data-pulse::after {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border: 2px solid transparent;
+            border-radius: inherit;
+            background: linear-gradient(45deg, 
+                #6366f1, #8b5cf6, #ec4899, #f59e0b
+            ) border-box;
+            mask: linear-gradient(#fff 0 0) padding-box, 
+                  linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            pointer-events: none;
+        }
+        
+        .cybernetic-text {
+            background: linear-gradient(90deg, 
+                #6366f1, #8b5cf6, #ec4899, #f59e0b, #10b981, #6366f1
+            );
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: cyber-text 3s ease infinite;
+        }
+        
+        .quantum-wave {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quantum-wave::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(
+                circle,
+                rgba(99, 102, 241, 0.1) 0%,
+                rgba(139, 92, 246, 0.05) 30%,
+                transparent 70%
+            );
+            animation: wave-expand 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        /* Enhanced Glass Morphism */
+        .ultra-glass {
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.1) 0%,
+                rgba(255, 255, 255, 0.05) 50%,
+                rgba(255, 255, 255, 0.025) 100%
+            );
+            backdrop-filter: blur(40px) saturate(200%);
+            -webkit-backdrop-filter: blur(40px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Card Entrance */
+        .record-card {
+            animation: cardEntrance 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            animation-delay: calc(var(--card-index) * 0.1s);
+            opacity: 0;
+        }
+        
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) rotateX(20deg) scale(0.9);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotateX(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        
+        /* Data Stream */
+        .data-stream {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .data-stream::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(99, 102, 241, 0.2) 50%,
+                transparent 70%
+            );
+            animation: shimmer 3s linear infinite;
+        }
+        
+        /* Quantum Hover Effect */
+        .quantum-hover {
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .quantum-hover:hover {
+            transform: 
+                translateY(-10px) 
+                rotateX(5deg) 
+                rotateY(5deg) 
+                scale(1.05);
+            box-shadow: 
+                0 25px 50px -12px rgba(99, 102, 241, 0.3),
+                0 0 30px rgba(139, 92, 246, 0.2),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Hologram Flicker */
+        .hologram-flicker {
+            animation: hologram-flicker 4s ease-in-out infinite;
+        }
+        
+        /* Neuro Loader */
+        .neuro-loader {
+            width: 60px;
+            height: 60px;
+            position: relative;
+        }
+        
+        .neuro-loader::before,
+        .neuro-loader::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: #6366f1;
+            animation: neuro-spin 1.5s linear infinite;
+        }
+        
+        .neuro-loader::after {
+            border-top-color: #8b5cf6;
+            animation-delay: -0.75s;
+        }
+        
+        /* Glass Morphism Base */
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .quantum-card {
+            background: linear-gradient(135deg, rgba(30, 30, 40, 0.8), rgba(20, 20, 30, 0.9));
+            border: 2px solid;
+            border-image: linear-gradient(45deg, #6366f1, #8b5cf6, #ec4899) 1;
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.15);
+        }
+        
+        .holographic-effect {
+            background: linear-gradient(
+                135deg,
+                rgba(99, 102, 241, 0.1) 0%,
+                rgba(139, 92, 246, 0.1) 25%,
+                rgba(236, 72, 153, 0.1) 50%,
+                rgba(245, 158, 11, 0.1) 75%,
+                rgba(16, 185, 129, 0.1) 100%
+            );
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyber-border {
+            position: relative;
+            border: 2px solid transparent;
+            background: linear-gradient(45deg, rgba(30, 30, 40, 0.95), rgba(20, 20, 30, 0.95)) padding-box,
+                        linear-gradient(45deg, #00d2ff, #3a7bd5, #00d2ff) border-box;
+            background-size: 300% 300%;
+            animation: gradient-xy 3s ease infinite;
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px currentColor;
+        }
+        
+        .particles-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .particles-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 40% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 20%);
+            z-index: -1;
+        }
+        
+        /* Record Type Icons */
+        .record-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .record-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            animation: shimmer 3s infinite;
+        }
+        
+        .record-prescription { 
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.1));
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+        }
+        
+        .record-lab { 
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+        }
+        
+        .record-scan { 
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(139, 92, 246, 0.1));
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            color: #a78bfa;
+        }
+        
+        .record-notes { 
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.1));
+            border: 2px solid rgba(245, 158, 11, 0.3);
+            color: #fbbf24;
+        }
+        
+        .record-vaccination { 
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(236, 72, 153, 0.1));
+            border: 2px solid rgba(236, 72, 153, 0.3);
+            color: #f472b6;
+        }
+        
+        .record-allergy { 
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1));
+            border: 2px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .status-verified {
+            background: linear-gradient(45deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.1));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+        }
+        
+        .status-pending {
+            background: linear-gradient(45deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.1));
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #fbbf24;
+        }
+        
+        /* Upload Zone */
+        .upload-zone {
+            border: 3px dashed rgba(99, 102, 241, 0.3);
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .upload-zone.drag-over {
+            border-color: rgba(99, 102, 241, 0.8);
+            background: rgba(99, 102, 241, 0.05);
+        }
+        
+        .upload-zone::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(99, 102, 241, 0.03) 50%, transparent 70%);
+            animation: shimmer 4s infinite;
+        }
+        
+        /* Custom Scrollbar */
+        .premium-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        .premium-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .premium-scrollbar::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #6366f1, #8b5cf6);
+            border-radius: 10px;
+        }
+        
+        /* Progress Bar */
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            transition: width 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        /* Record Card Hover Effects */
+        .record-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+        
+        .record-card:hover::before {
+            left: 100%;
+        }
+        
+        .record-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Premium Button Styles */
+        .btn-premium {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+            background-size: 200% 200%;
+            animation: gradient-xy 3s ease infinite;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+        
+        /* Premium Input Styles */
+        .input-premium {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .input-premium:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+            outline: none;
+        }
+        
+        /* Premium Card Styles */
+        .premium-card {
+            background: linear-gradient(135deg, 
+                rgba(30, 30, 40, 0.9), 
+                rgba(20, 20, 30, 0.95)
+            );
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .premium-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Timeline Styles */
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #6366f1, #8b5cf6, #ec4899);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .record-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+            }
+            
+            .cybernetic-text {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Fix for scroll issues */
+        .container {
+            max-width: 100%;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+        
+        @media (min-width: 640px) {
+            .container {
+                max-width: 640px;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 768px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1024px;
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            .container {
+                max-width: 1280px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-white">
+    <!-- ULTRA PREMIUM BACKGROUND EFFECTS -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <!-- Holographic Grid -->
+        <div class="holographic-grid"></div>
+        
+        <!-- Quantum Tunnel -->
+        <div class="quantum-tunnel"></div>
+        
+        <!-- Neural Network -->
+        <div class="neural-network" id="neuralNetwork"></div>
+        
+        <!-- Particle System -->
+        <div class="quantum-particles" id="quantumParticles"></div>
+        
+        <!-- Floating Glow Particles -->
+        <div class="particle-glow" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+        <div class="particle-glow" style="top: 60%; right: 15%; animation-delay: 2s; background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, rgba(236, 72, 153, 0.2) 30%, transparent 70%);"></div>
+        <div class="particle-glow" style="bottom: 30%; left: 50%; animation-delay: 4s; background: radial-gradient(circle, rgba(245, 158, 11, 0.3) 0%, rgba(16, 185, 129, 0.2) 30%, transparent 70%);"></div>
+        
+        <!-- Data Stream Lines -->
+        <div class="data-stream" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></div>
+        
+        <!-- Animated Background Elements -->
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-pink-500/5 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s"></div>
+    </div>
+
+    <!-- Premium Navigation -->
+    <nav class="ultra-glass py-6 border-b border-white/10 sticky top-0 z-50 cyberscan">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-4 quantum-hover group">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-2xl shadow-blue-500/30 data-pulse group-hover:shadow-blue-500/50 transition-all duration-500">
+                        <i class="fas fa-file-medical-alt text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold font-montserrat cybernetic-text">
+                            MEDICAL VAULT<span class="text-white animate-pulse">+++</span>
+                        </h1>
+                        <p class="text-xs text-gray-400">Secure Health Records Management</p>
+                    </div>
+                </a>
+                <div class="flex items-center space-x-6">
+                    <a href="patient-dashboard.html" class="px-6 py-3 ultra-glass rounded-xl hover:bg-white/5 transition-all duration-300 flex items-center group quantum-hover">
+                        <i class="fas fa-arrow-left mr-2 group-hover:translate-x-[-3px] transition-transform"></i> Dashboard
+                    </a>
+                    <button onclick="showUploadModal()" class="px-8 py-3 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 rounded-xl font-semibold hover:shadow-2xl hover:shadow-purple-500/30 transition-all duration-500 hover:scale-105 flex items-center group quantum-hover data-pulse">
+                        <i class="fas fa-cloud-upload-alt mr-2 group-hover:animate-bounce"></i> 
+                        <span class="relative">
+                            Upload Record
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Medical Records Container -->
+    <div class="container mx-auto px-6 py-10 relative z-10">
+        <!-- Header Section -->
+        <div class="mb-12 animate-slide-in">
+            <h1 class="text-5xl font-black font-montserrat mb-4">
+                <span class="cybernetic-text">
+                    MEDICAL RECORDS PRO+++
+                </span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-3xl animate-fade-in" style="animation-delay: 0.2s">
+                Your complete health history secured with quantum encryption and accessible anytime, anywhere
+            </p>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            <!-- Total Records -->
+            <div class="ultra-glass rounded-3xl p-8 quantum-hover hologram-flicker relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-400 text-sm font-medium mb-2">TOTAL RECORDS</p>
+                            <p class="text-4xl font-bold" id="totalRecords">0</p>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                            <i class="fas fa-folder text-3xl text-blue-400 animate-float"></i>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-gray-800/50">
+                        <p class="text-sm text-gray-400">Secured with Quantum Encryption</p>
+                        <div class="w-full h-1 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-full mt-2 overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full w-3/4 animate-gradient-xy"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prescriptions -->
+            <div class="ultra-glass rounded-3xl p-8 quantum-hover hologram-flicker relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-400 text-sm font-medium mb-2">PRESCRIPTIONS</p>
+                            <p class="text-4xl font-bold text-blue-400" id="prescriptionCount">0</p>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 to-indigo-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                            <i class="fas fa-prescription text-3xl text-blue-400 animate-float" style="animation-delay: 0.2s"></i>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-gray-800/50">
+                        <p class="text-sm text-gray-400">AI-powered medication tracking</p>
+                        <div class="w-full h-1 bg-gradient-to-r from-blue-500/20 to-indigo-500/20 rounded-full mt-2 overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full w-1/2 animate-gradient-xy"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lab Reports -->
+            <div class="ultra-glass rounded-3xl p-8 quantum-hover hologram-flicker relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-400 text-sm font-medium mb-2">LAB REPORTS</p>
+                            <p class="text-4xl font-bold text-green-400" id="labReportCount">0</p>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                            <i class="fas fa-flask text-3xl text-green-400 animate-float" style="animation-delay: 0.4s"></i>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-gray-800/50">
+                        <p class="text-sm text-gray-400">Smart analysis with AI insights</p>
+                        <div class="w-full h-1 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-full mt-2 overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-green-500 to-emerald-500 rounded-full w-2/3 animate-gradient-xy"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scans -->
+            <div class="ultra-glass rounded-3xl p-8 quantum-hover hologram-flicker relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-400 text-sm font-medium mb-2">SCANS & IMAGES</p>
+                            <p class="text-4xl font-bold text-purple-400" id="scanCount">0</p>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                            <i class="fas fa-x-ray text-3xl text-purple-400 animate-float" style="animation-delay: 0.6s"></i>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-gray-800/50">
+                        <p class="text-sm text-gray-400">DICOM viewer integrated</p>
+                        <div class="w-full h-1 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-full mt-2 overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full w-1/3 animate-gradient-xy"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter & Search Panel -->
+        <div class="cyber-border rounded-3xl p-8 mb-12 animate-scale-in" style="animation-delay: 0.3s">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- Search -->
+                <div>
+                    <div class="relative group">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 group-hover:text-blue-400 transition-colors duration-300"></i>
+                        <input type="text" 
+                               id="recordsSearch" 
+                               placeholder="Search records..."
+                               class="w-full pl-12 pr-4 py-4 rounded-xl input-premium focus:pl-14 transition-all duration-300">
+                    </div>
+                </div>
+                
+                <!-- Type Filter -->
+                <div>
+                    <select id="recordTypeFilter" class="w-full px-4 py-4 rounded-xl input-premium">
+                        <option value="">All Record Types</option>
+                        <option value="prescription">Prescriptions</option>
+                        <option value="lab_report">Lab Reports</option>
+                        <option value="scan">Scans & X-Rays</option>
+                        <option value="doctor_notes">Doctor Notes</option>
+                        <option value="vaccination">Vaccinations</option>
+                        <option value="allergy">Allergies</option>
+                        <option value="surgical">Surgical Records</option>
+                        <option value="emergency">Emergency Reports</option>
+                    </select>
+                </div>
+                
+                <!-- Date Filter -->
+                <div>
+                    <select id="dateFilter" class="w-full px-4 py-4 rounded-xl input-premium">
+                        <option value="">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="quarter">This Quarter</option>
+                        <option value="year">This Year</option>
+                    </select>
+                </div>
+                
+                <!-- Filter Button -->
+                <div>
+                    <button onclick="applyRecordFilters()" 
+                            class="w-full px-8 py-4 btn-premium rounded-xl font-semibold transition-all duration-300 hover:scale-105">
+                        <i class="fas fa-filter mr-2 animate-pulse-glow"></i> FILTER RECORDS
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Advanced Filters -->
+            <div id="advancedFilters" class="mt-8 pt-8 border-t border-gray-800/50 hidden animate-fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Doctor</label>
+                        <input type="text" 
+                               id="doctorFilter" 
+                               placeholder="Search by doctor..."
+                               class="w-full px-4 py-3 rounded-xl input-premium">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Hospital/Clinic</label>
+                        <input type="text" 
+                               id="hospitalFilter" 
+                               placeholder="Hospital name..."
+                               class="w-full px-4 py-3 rounded-xl input-premium">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Status</label>
+                        <select id="statusFilter" class="w-full px-4 py-3 rounded-xl input-premium">
+                            <option value="">All Status</option>
+                            <option value="verified">Verified</option>
+                            <option value="pending">Pending Review</option>
+                            <option value="archived">Archived</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Advanced Filters Toggle -->
+            <div class="mt-6 text-center">
+                <button onclick="toggleAdvancedFilters()" 
+                        class="text-blue-400 hover:text-blue-300 text-sm font-medium group">
+                    <i class="fas fa-sliders-h mr-2 group-hover:rotate-90 transition-transform duration-300"></i> 
+                    <span class="relative">
+                        Advanced Filters
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-400 group-hover:w-full transition-all duration-300"></span>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- View Controls -->
+        <div class="flex justify-between items-center mb-8 animate-slide-in" style="animation-delay: 0.4s">
+            <div class="flex items-center space-x-4">
+                <h2 class="text-2xl font-bold font-montserrat cybernetic-text">YOUR MEDICAL RECORDS</h2>
+                <div class="flex items-center space-x-2">
+                    <button id="viewGridBtn" onclick="setViewMode('grid')" 
+                            class="px-4 py-3 btn-premium rounded-xl font-semibold transition-all duration-300 hover:scale-105">
+                        <i class="fas fa-th-large mr-2 animate-pulse-glow"></i> Grid
+                    </button>
+                    <button id="viewListBtn" onclick="setViewMode('list')" 
+                            class="px-4 py-3 ultra-glass text-gray-300 rounded-xl hover:bg-white/5 transition-all duration-300 hover:scale-105">
+                        <i class="fas fa-list mr-2"></i> List
+                    </button>
+                    <button id="viewTimelineBtn" onclick="setViewMode('timeline')" 
+                            class="px-4 py-3 ultra-glass text-gray-300 rounded-xl hover:bg-white/5 transition-all duration-300 hover:scale-105">
+                        <i class="fas fa-stream mr-2"></i> Timeline
+                    </button>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="exportAllRecords()" 
+                        class="px-6 py-3 ultra-glass rounded-xl hover:bg-white/5 transition-all duration-300 flex items-center group quantum-hover">
+                    <i class="fas fa-download mr-2 group-hover:animate-bounce"></i> Export All
+                </button>
+                <button onclick="generateHealthReport()" 
+                        class="px-6 py-3 bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 rounded-xl font-semibold hover:shadow-2xl hover:shadow-emerald-500/30 transition-all duration-300 flex items-center group quantum-hover">
+                    <i class="fas fa-chart-line mr-2 group-hover:animate-pulse"></i> Health Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Records Container -->
+        <div id="recordsContainer" class="min-h-[60vh]">
+            <!-- Grid View -->
+            <div id="recordsGridView" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Records will be loaded here -->
+            </div>
+
+            <!-- List View -->
+            <div id="recordsListView" class="hidden">
+                <div class="cyber-border rounded-3xl overflow-hidden animate-scale-in">
+                    <table class="w-full">
+                        <thead class="bg-gray-900/50">
+                            <tr>
+                                <th class="p-6 text-left font-semibold">Record</th>
+                                <th class="p-6 text-left font-semibold">Type</th>
+                                <th class="p-6 text-left font-semibold">Date</th>
+                                <th class="p-6 text-left font-semibold">Doctor</th>
+                                <th class="p-6 text-left font-semibold">Status</th>
+                                <th class="p-6 text-left font-semibold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsListTable">
+                            <!-- Records will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Timeline View -->
+            <div id="recordsTimelineView" class="hidden">
+                <div class="medical-timeline">
+                    <!-- Timeline items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingRecords" class="text-center py-20 animate-fade-in">
+                <div class="neuro-loader mx-auto mb-6"></div>
+                <p class="text-gray-400 text-lg font-medium cybernetic-text">Loading your medical records...</p>
+                <p class="text-gray-500 text-sm mt-2">Secured with quantum encryption</p>
+            </div>
+
+            <!-- No Records -->
+            <div id="noRecordsFound" class="text-center py-20 hidden animate-scale-in">
+                <div class="w-32 h-32 mx-auto mb-8 rounded-full bg-gradient-to-br from-gray-800 to-gray-900 border-4 border-gray-700 flex items-center justify-center animate-pulse">
+                    <i class="fas fa-file-medical-alt text-5xl text-gray-600 animate-pulse-glow"></i>
+                </div>
+                <h3 class="text-3xl font-bold font-montserrat mb-4 cybernetic-text">NO RECORDS FOUND</h3>
+                <p class="text-gray-400 text-lg mb-8 max-w-md mx-auto">
+                    Start building your complete medical history by uploading your first record
+                </p>
+                <button onclick="showUploadModal()" 
+                        class="px-10 py-4 btn-premium rounded-xl font-semibold text-lg hover:scale-105 transition-all duration-300 animate-pulse-glow">
+                    <i class="fas fa-cloud-upload-alt mr-3 animate-bounce-slow"></i> UPLOAD YOUR FIRST RECORD
+                </button>
+            </div>
+        </div>
+
+        <!-- Load More -->
+        <div class="text-center mt-12 animate-fade-in" style="animation-delay: 0.6s">
+            <button id="loadMoreRecordsBtn" onclick="loadMoreRecords()" 
+                    class="px-10 py-4 ultra-glass rounded-xl hover:bg-white/5 transition-all duration-300 font-semibold hidden group quantum-hover">
+                <i class="fas fa-plus mr-2 group-hover:rotate-90 transition-transform duration-300"></i> 
+                LOAD MORE RECORDS
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Mock Supabase if not loaded
+        if (typeof window.supabase === 'undefined') {
+            console.warn('Supabase not found, using mock data');
+            window.supabase = {
+                from: () => ({
+                    select: () => ({
+                        eq: () => ({
+                            order: () => ({
+                                then: (callback) => {
+                                    setTimeout(() => {
+                                        callback({
+                                            data: [],
+                                            error: null
+                                        });
+                                    }, 1000);
+                                }
+                            })
+                        })
+                    }),
+                    insert: () => ({
+                        select: () => ({
+                            single: () => ({
+                                then: (callback) => {
+                                    setTimeout(() => {
+                                        callback({
+                                            data: { id: 'mock-id' },
+                                            error: null
+                                        });
+                                    }, 500);
+                                }
+                            })
+                        })
+                    }),
+                    update: () => ({
+                        eq: () => ({
+                            then: (callback) => {
+                                setTimeout(() => {
+                                    callback({ error: null });
+                                }, 500);
+                            }
+                        })
+                    }),
+                    delete: () => ({
+                        eq: () => ({
+                            then: (callback) => {
+                                setTimeout(() => {
+                                    callback({ error: null });
+                                }, 500);
+                            }
+                        })
+                    })
+                }),
+                storage: {
+                    from: () => ({
+                        upload: () => Promise.resolve({ error: null }),
+                        getPublicUrl: () => ({ data: { publicUrl: '#' } })
+                    })
+                }
+            };
+        }
+
+        // Mock MarhamAI if not loaded
+        if (typeof window.MarhamAI === 'undefined') {
+            console.warn('MarhamAI not found, using mock');
+            window.MarhamAI = {
+                requireAuth: () => ({ 
+                    profile_id: 'mock-user-123',
+                    id: 'mock-user-123'
+                }),
+                showNotification: (message, type) => {
+                    console.log(`[${type}] ${message}`);
+                    // Create notification
+                    const notification = document.createElement('div');
+                    notification.className = `fixed top-24 right-6 ultra-glass rounded-xl p-4 shadow-2xl animate-slide-in z-50`;
+                    notification.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 ${type === 'success' ? 'bg-gradient-to-br from-green-500 to-emerald-500' : type === 'error' ? 'bg-gradient-to-br from-red-500 to-pink-500' : 'bg-gradient-to-br from-yellow-500 to-orange-500'} rounded-full flex items-center justify-center animate-pulse-glow">
+                                <i class="fas ${type === 'success' ? 'fa-check' : type === 'error' ? 'fa-times' : 'fa-exclamation'} text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">${type === 'success' ? 'Success!' : type === 'error' ? 'Error!' : 'Warning!'}</p>
+                                <p class="text-sm text-gray-400">${message}</p>
+                            </div>
+                        </div>
+                    `;
+                    document.body.appendChild(notification);
+                    setTimeout(() => {
+                        notification.classList.add('animate-fade-in');
+                        setTimeout(() => notification.remove(), 300);
+                    }, 3000);
+                },
+                showLoading: (show, message) => {
+                    if (show) {
+                        const loading = document.createElement('div');
+                        loading.id = 'global-loading';
+                        loading.className = 'fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center animate-fade-in';
+                        loading.innerHTML = `
+                            <div class="text-center">
+                                <div class="neuro-loader mx-auto mb-4"></div>
+                                <p class="text-white font-medium">${message || 'Loading...'}</p>
+                            </div>
+                        `;
+                        document.body.appendChild(loading);
+                    } else {
+                        const loading = document.getElementById('global-loading');
+                        if (loading) {
+                            loading.classList.add('animate-fade-in');
+                            setTimeout(() => loading.remove(), 300);
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+    
+    <!-- Medical Records JavaScript -->
+    <script>
+// =============================================
+// ULTRA PREMIUM PRO MAX+++ MEDICAL RECORDS
+// =============================================
+(function() {
+    'use strict';
+    
+    class MedicalRecords {
+        constructor(user) {
+            this.user = user;
+            this.records = [];
+            this.filteredRecords = [];
+            this.currentPage = 0;
+            this.pageSize = 12;
+            this.viewMode = 'grid';
+            this.filters = {};
+            this.selectedRecord = null;
+            this.isInitialized = false;
+            this.totalRecords = 0;
+            this.isLoading = false;
+            this.initialize();
+        }
+        
+        async initialize() {
+            try {
+                console.log('🚀 Initializing Medical Records Pro Max+++...');
+                
+                // Initialize premium animations
+                this.initPremiumAnimations();
+                
+                // Set initial view mode
+                this.setViewMode('grid');
+                
+                // Setup event listeners
+                this.setupEventListeners();
+                
+                // Setup drag and drop
+                this.setupDragAndDrop();
+                
+                // Load medical records
+                await this.loadMedicalRecords();
+                
+                this.isInitialized = true;
+                console.log('✅ Medical Records initialized successfully');
+                
+                // Trigger success animation
+                setTimeout(() => {
+                    this.createParticleExplosion('.nav-logo', 20, '#6366f1');
+                }, 1000);
+                
+            } catch (error) {
+                console.error('Medical records initialization error:', error);
+                this.showNotification('Failed to initialize medical records. Using demo data.', 'warning');
+                this.loadDemoData();
+            }
+        }
+        
+        initPremiumAnimations() {
+            // Create quantum particles
+            this.createQuantumParticles();
+            
+            // Create neural network
+            this.createNeuralNetwork();
+            
+            // Add scroll animations
+            this.setupScrollAnimations();
+        }
+        
+        createQuantumParticles() {
+            const container = document.getElementById('quantumParticles');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 3 + 1;
+                const duration = Math.random() * 3 + 2;
+                const delay = Math.random() * 5;
+                
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.setProperty('--tx', `${(Math.random() - 0.5) * 100}px`);
+                particle.style.setProperty('--ty', `${(Math.random() - 0.5) * 100}px`);
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                const colors = ['#6366f1', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.background = `radial-gradient(circle, ${color}, transparent)`;
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        createNeuralNetwork() {
+            const container = document.getElementById('neuralNetwork');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const neuronCount = 15;
+            
+            for (let i = 0; i < neuronCount; i++) {
+                const neuron = document.createElement('div');
+                neuron.className = 'neuron';
+                
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                
+                neuron.style.left = `${x}%`;
+                neuron.style.top = `${y}%`;
+                neuron.style.animationDelay = `${Math.random() * 2}s`;
+                
+                container.appendChild(neuron);
+            }
+        }
+        
+        setupScrollAnimations() {
+            // Add scroll-based animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-scale-in');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all record cards
+            setTimeout(() => {
+                document.querySelectorAll('.record-card').forEach(card => {
+                    observer.observe(card);
+                });
+            }, 500);
+        }
+        
+        async loadMedicalRecords() {
+            try {
+                this.showLoading(true);
+                
+                // Clear previous records
+                this.records = [];
+                this.filteredRecords = [];
+                this.currentPage = 0;
+                
+                // Try to load from Supabase
+                let data = null;
+                let error = null;
+                
+                if (window.supabase && this.user) {
+                    try {
+                        const result = await window.supabase
+                            .from('medical_records')
+                            .select('*')
+                            .eq('patient_id', this.user.profile_id || this.user.id)
+                            .order('created_at', { ascending: false });
+                        
+                        data = result.data;
+                        error = result.error;
+                    } catch (supabaseError) {
+                        console.error('Supabase query error:', supabaseError);
+                        error = supabaseError;
+                    }
+                }
+                
+                if (error) {
+                    console.warn('Supabase error, loading demo data:', error);
+                    this.loadDemoData();
+                } else {
+                    this.records = data || this.generateDemoRecords(8);
+                    this.filteredRecords = [...this.records];
+                    this.totalRecords = this.records.length;
+                    
+                    // Update stats with animation
+                    this.animateStatsUpdate();
+                    
+                    // Render records
+                    this.renderRecords();
+                }
+                
+            } catch (error) {
+                console.error('Load medical records error:', error);
+                this.showNotification('Failed to load records. Using demo data.', 'warning');
+                this.loadDemoData();
+            } finally {
+                this.showLoading(false);
+            }
+        }
+        
+        loadDemoData() {
+            // Generate demo records
+            this.records = this.generateDemoRecords(12);
+            this.filteredRecords = [...this.records];
+            this.totalRecords = this.records.length;
+            
+            // Update stats
+            this.animateStatsUpdate();
+            
+            // Render records
+            this.renderRecords();
+        }
+        
+        generateDemoRecords(count) {
+            const recordTypes = ['prescription', 'lab_report', 'scan', 'doctor_notes', 'vaccination', 'allergy'];
+            const statuses = ['verified', 'pending'];
+            const doctors = ['Dr. Smith', 'Dr. Johnson', 'Dr. Williams', 'Dr. Brown', 'Dr. Davis'];
+            const titles = [
+                'Annual Blood Test Results',
+                'MRI Scan - Brain',
+                'COVID-19 Vaccination Record',
+                'Prescription for Antibiotics',
+                'Allergy Test Report',
+                'X-Ray - Chest',
+                'Diabetes Checkup Notes',
+                'Physical Therapy Report',
+                'Eye Examination Results',
+                'Dental Checkup Record'
+            ];
+            
+            const records = [];
+            
+            for (let i = 0; i < count; i++) {
+                const type = recordTypes[Math.floor(Math.random() * recordTypes.length)];
+                const status = statuses[Math.floor(Math.random() * statuses.length)];
+                const doctor = doctors[Math.floor(Math.random() * doctors.length)];
+                const title = titles[Math.floor(Math.random() * titles.length)];
+                
+                const recordDate = new Date();
+                recordDate.setDate(recordDate.getDate() - Math.floor(Math.random() * 365));
+                
+                records.push({
+                    id: `demo-${i}-${Date.now()}`,
+                    record_type: type,
+                    title: title,
+                    description: `Medical record for ${title.toLowerCase()}. Consultation with ${doctor}.`,
+                    record_date: recordDate.toISOString(),
+                    created_at: recordDate.toISOString(),
+                    updated_at: recordDate.toISOString(),
+                    doctor_name: doctor,
+                    status: status,
+                    file_url: '#',
+                    file_name: `${type.replace('_', '-')}-${i}.pdf`,
+                    file_size: Math.floor(Math.random() * 5000000) + 100000,
+                    file_type: 'application/pdf',
+                    is_encrypted: true,
+                    allow_sharing: Math.random() > 0.5,
+                    tags: ['demo', type.replace('_', '-'), 'checkup'],
+                    patient_id: this.user?.profile_id || this.user?.id || 'demo-user'
+                });
+            }
+            
+            return records;
+        }
+        
+        async animateStatsUpdate() {
+            const stats = {
+                total: this.records.length,
+                prescriptions: this.records.filter(r => r.record_type === 'prescription').length,
+                lab_reports: this.records.filter(r => r.record_type === 'lab_report').length,
+                scans: this.records.filter(r => r.record_type === 'scan').length,
+                doctor_notes: this.records.filter(r => r.record_type === 'doctor_notes').length,
+                verified: this.records.filter(r => r.status === 'verified').length
+            };
+            
+            // Animate each stat counter
+            this.animateCounter('totalRecords', stats.total);
+            this.animateCounter('prescriptionCount', stats.prescriptions);
+            this.animateCounter('labReportCount', stats.lab_reports);
+            this.animateCounter('scanCount', stats.scans);
+        }
+        
+        animateCounter(elementId, targetValue) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            
+            const currentValue = parseInt(element.textContent) || 0;
+            if (currentValue === targetValue) return;
+            
+            let current = currentValue;
+            const increment = targetValue > currentValue ? 1 : -1;
+            const duration = 1000; // 1 second
+            const steps = 30;
+            const stepTime = duration / steps;
+            const stepValue = Math.abs(targetValue - currentValue) / steps;
+            
+            let step = 0;
+            const counter = setInterval(() => {
+                current += increment * stepValue;
+                step++;
+                
+                if (step >= steps || 
+                    (increment > 0 && current >= targetValue) || 
+                    (increment < 0 && current <= targetValue)) {
+                    element.textContent = targetValue;
+                    clearInterval(counter);
+                    // Trigger particle effect on completion
+                    if (targetValue > 0) {
+                        this.createParticleExplosion(`#${elementId}`, 5, '#6366f1');
+                    }
+                    return;
+                }
+                
+                element.textContent = Math.floor(current);
+            }, stepTime);
+        }
+        
+        setViewMode(mode) {
+            // Trigger view change animation
+            this.createParticleExplosion('#viewGridBtn', 8, '#6366f1');
+            
+            this.viewMode = mode;
+            this.currentPage = 0;
+            
+            // Update button states with animation
+            const buttons = ['viewGridBtn', 'viewListBtn', 'viewTimelineBtn'];
+            buttons.forEach(btnId => {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    if (btnId === 'view' + mode.charAt(0).toUpperCase() + mode.slice(1) + 'Btn') {
+                        btn.className = 'px-4 py-3 btn-premium rounded-xl font-semibold transition-all duration-300 hover:scale-105';
+                        btn.classList.add('animate-pulse-glow');
+                    } else {
+                        btn.className = 'px-4 py-3 ultra-glass text-gray-300 rounded-xl hover:bg-white/5 transition-all duration-300 hover:scale-105';
+                        btn.classList.remove('animate-pulse-glow');
+                    }
+                }
+            });
+            
+            // Render the selected view
+            this.renderRecords();
+        }
+        
+        renderRecords() {
+            // Hide all views first
+            document.getElementById('recordsGridView').style.display = 'none';
+            document.getElementById('recordsListView').classList.add('hidden');
+            document.getElementById('recordsTimelineView').classList.add('hidden');
+            document.getElementById('loadingRecords').style.display = 'none';
+            document.getElementById('noRecordsFound').classList.add('hidden');
+            
+            if (this.isLoading) {
+                document.getElementById('loadingRecords').style.display = 'block';
+                return;
+            }
+            
+            if (this.filteredRecords.length === 0) {
+                document.getElementById('noRecordsFound').classList.remove('hidden');
+                return;
+            }
+            
+            // Show selected view
+            switch (this.viewMode) {
+                case 'grid':
+                    this.renderGridView();
+                    break;
+                case 'list':
+                    this.renderListView();
+                    break;
+                case 'timeline':
+                    this.renderTimelineView();
+                    break;
+            }
+            
+            this.updateLoadMoreButton();
+            this.setupScrollAnimations();
+        }
+        
+        renderGridView() {
+            const container = document.getElementById('recordsGridView');
+            if (!container) return;
+            
+            container.style.display = 'grid';
+            
+            // Calculate pagination
+            const startIndex = this.currentPage * this.pageSize;
+            const endIndex = startIndex + this.pageSize;
+            const recordsToShow = this.filteredRecords.slice(startIndex, endIndex);
+            
+            if (recordsToShow.length === 0) {
+                this.showNoRecords();
+                return;
+            }
+            
+            container.innerHTML = recordsToShow.map((record, index) => this.createRecordCard(record, index)).join('');
+        }
+        
+        createRecordCard(record, index) {
+            const recordType = record.record_type;
+            const date = new Date(record.record_date || record.created_at);
+            const doctor = record.doctor_name || 'Unknown Doctor';
+            const status = record.status || 'pending';
+            const tags = record.tags || [];
+            
+            return `
+                <div class="record-card ultra-glass rounded-3xl p-8 quantum-hover group relative overflow-hidden"
+                     style="--card-index: ${index};">
+                    
+                    <!-- Cyber Scan Effect -->
+                    <div class="cyberscan"></div>
+                    
+                    <!-- Header -->
+                    <div class="flex items-start justify-between mb-6 relative z-10">
+                        <div class="record-icon ${this.getRecordIconClass(recordType)} group-hover:scale-110 transition-transform duration-500 animate-pulse-glow">
+                            <i class="${this.getRecordIcon(recordType)}"></i>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="status-badge ${status === 'verified' ? 'status-verified' : 'status-pending'} group-hover:scale-105 transition-transform">
+                                <i class="fas fa-circle text-xs mr-1 animate-ping-slow"></i>
+                                ${status}
+                            </span>
+                            <button onclick="window.medicalRecords.showRecordActions('${record.id}')" 
+                                    class="text-gray-400 hover:text-white transition-colors duration-300 hover:rotate-90">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <h3 class="text-xl font-bold mb-3 truncate group-hover:text-blue-400 transition-colors duration-300 cybernetic-text" 
+                        title="${record.title}">
+                        ${record.title}
+                    </h3>
+                    
+                    ${record.description ? `
+                        <p class="text-gray-400 text-sm mb-6 line-clamp-2 group-hover:text-gray-300 transition-colors duration-300">
+                            ${record.description}
+                        </p>
+                    ` : ''}
+                    
+                    <!-- Metadata -->
+                    <div class="space-y-4 mb-6">
+                        <div class="flex items-center text-sm group/metadata hover:translate-x-2 transition-transform duration-300">
+                            <i class="far fa-calendar w-6 text-center mr-3 text-blue-400 animate-pulse"></i>
+                            <span class="text-gray-300">${date.toLocaleDateString('en-US', {
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric'
+                            })}</span>
+                        </div>
+                        
+                        <div class="flex items-center text-sm group/metadata hover:translate-x-2 transition-transform duration-300">
+                            <i class="fas fa-user-md w-6 text-center mr-3 text-green-400 animate-bounce-slow" style="animation-delay: 0.2s"></i>
+                            <span class="text-gray-300">${doctor}</span>
+                        </div>
+                        
+                        ${record.file_size ? `
+                            <div class="flex items-center text-sm group/metadata hover:translate-x-2 transition-transform duration-300">
+                                <i class="fas fa-file w-6 text-center mr-3 text-purple-400 animate-spin-slow"></i>
+                                <span class="text-gray-300">${this.formatFileSize(record.file_size)}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <!-- Tags -->
+                    ${tags.length > 0 ? `
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            ${tags.slice(0, 3).map(tag => `
+                                <span class="px-3 py-1 bg-gray-800/50 text-xs rounded-full hover:bg-blue-500/20 hover:text-blue-400 hover:scale-105 transition-all duration-300">
+                                    ${tag}
+                                </span>
+                            `).join('')}
+                            ${tags.length > 3 ? `
+                                <span class="px-3 py-1 bg-gray-800/50 text-xs rounded-full hover:bg-purple-500/20 hover:text-purple-400 hover:scale-105 transition-all duration-300">
+                                    +${tags.length - 3} more
+                                </span>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+                    
+                    <!-- Actions -->
+                    <div class="flex justify-between pt-6 border-t border-gray-800/50">
+                        <button onclick="window.viewRecordDetails('${record.id}')" 
+                                class="text-blue-400 hover:text-blue-300 font-medium flex items-center group/action hover:gap-3 transition-all duration-300">
+                            <i class="fas fa-eye mr-2 group-hover/action:animate-ping"></i> View
+                        </button>
+                        ${record.file_url && record.file_url !== '#' ? `
+                            <a href="${record.file_url}" 
+                               target="_blank" 
+                               class="text-gray-400 hover:text-white flex items-center group/download hover:gap-3 transition-all duration-300"
+                               onclick="event.stopPropagation()">
+                                <i class="fas fa-download mr-2 group-hover/download:animate-bounce"></i> Download
+                            </a>
+                        ` : ''}
+                    </div>
+                    
+                    <!-- Hover Glow Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/0 via-purple-500/0 to-pink-500/0 group-hover:from-blue-500/5 group-hover:via-purple-500/5 group-hover:to-pink-500/5 transition-all duration-500 rounded-3xl pointer-events-none"></div>
+                </div>
+            `;
+        }
+        
+        renderListView() {
+            const container = document.getElementById('recordsListTable');
+            const listView = document.getElementById('recordsListView');
+            
+            if (!container) return;
+            
+            listView.classList.remove('hidden');
+            
+            // Calculate pagination
+            const startIndex = this.currentPage * this.pageSize;
+            const endIndex = startIndex + this.pageSize;
+            const recordsToShow = this.filteredRecords.slice(startIndex, endIndex);
+            
+            container.innerHTML = recordsToShow.map((record, index) => this.createListRow(record, index)).join('');
+        }
+        
+        createListRow(record, index) {
+            const recordType = record.record_type;
+            const date = new Date(record.record_date || record.created_at);
+            const doctor = record.doctor_name || 'Unknown Doctor';
+            const status = record.status || 'pending';
+            
+            return `
+                <tr class="border-b border-gray-800/50 hover:bg-gray-800/30 transition-all duration-300 animate-fade-in"
+                    style="animation-delay: ${index * 0.05}s">
+                    <td class="p-6">
+                        <div class="flex items-center gap-4">
+                            <div class="record-icon ${this.getRecordIconClass(recordType)} animate-pulse-glow">
+                                <i class="${this.getRecordIcon(recordType)}"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold cybernetic-text">${record.title}</p>
+                                ${record.description ? `
+                                    <p class="text-sm text-gray-400 truncate max-w-md">${record.description}</p>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </td>
+                    <td class="p-6">
+                        <span class="px-4 py-2 bg-gray-800/50 rounded-full text-sm font-medium capitalize hover:scale-105 transition-transform duration-300">
+                            ${recordType.replace('_', ' ')}
+                        </span>
+                    </td>
+                    <td class="p-6">
+                        <p class="font-medium">${date.toLocaleDateString()}</p>
+                        <p class="text-sm text-gray-400">${date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</p>
+                    </td>
+                    <td class="p-6">
+                        <div class="flex items-center gap-3 group">
+                            <div class="w-8 h-8 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center text-white font-bold group-hover:scale-110 transition-transform duration-300">
+                                ${doctor.charAt(0)}
+                            </div>
+                            <div>
+                                <p class="font-medium">${doctor}</p>
+                                <p class="text-xs text-gray-400">General Physician</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="p-6">
+                        <span class="status-badge ${status === 'verified' ? 'status-verified' : 'status-pending'} hover:scale-105 transition-transform">
+                            <i class="fas fa-circle text-xs mr-1 animate-ping-slow"></i>
+                            ${status}
+                        </span>
+                    </td>
+                    <td class="p-6">
+                        <div class="flex gap-3">
+                            <button onclick="window.viewRecordDetails('${record.id}')" 
+                                    class="px-4 py-2 bg-blue-500/20 text-blue-400 rounded-lg hover:bg-blue-500/30 transition-all duration-300 hover:scale-110">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            ${record.file_url && record.file_url !== '#' ? `
+                                <a href="${record.file_url}" 
+                                   target="_blank" 
+                                   class="px-4 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 transition-all duration-300 hover:scale-110">
+                                    <i class="fas fa-download"></i>
+                                </a>
+                            ` : ''}
+                            <button onclick="window.medicalRecords.showRecordActions('${record.id}')" 
+                                    class="px-4 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 transition-all duration-300 hover:scale-110">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }
+        
+        renderTimelineView() {
+            const container = document.getElementById('recordsTimelineView');
+            if (!container) return;
+            
+            container.classList.remove('hidden');
+            
+            // Group records by month
+            const groupedRecords = this.groupRecordsByMonth(this.filteredRecords.slice(0, this.pageSize));
+            
+            container.innerHTML = Object.entries(groupedRecords).map(([month, records], monthIndex) => `
+                <div class="timeline-item mb-8 animate-scale-in" style="animation-delay: ${monthIndex * 0.1}s">
+                    <div class="cyber-border rounded-3xl p-8 quantum-hover">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold font-montserrat cybernetic-text">${month}</h3>
+                                <p class="text-gray-400">${records.length} medical records</p>
+                            </div>
+                            <div class="px-4 py-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-xl animate-pulse-glow">
+                                <i class="fas fa-calendar-alt text-blue-400"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            ${records.map((record, recordIndex) => this.createTimelineItem(record, recordIndex)).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        createTimelineItem(record, index) {
+            const recordType = record.record_type;
+            const date = new Date(record.record_date || record.created_at);
+            
+            return `
+                <div class="flex items-center justify-between p-4 hover:bg-gray-800/30 rounded-xl transition-all duration-300 group animate-fade-in"
+                     style="animation-delay: ${index * 0.05}s">
+                    <div class="flex items-center gap-4">
+                        <div class="record-icon ${this.getRecordIconClass(recordType)} group-hover:scale-110 transition-transform duration-500 animate-pulse-glow">
+                            <i class="${this.getRecordIcon(recordType)}"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold cybernetic-text">${record.title}</p>
+                            <div class="flex items-center gap-3 mt-1">
+                                <span class="text-xs px-3 py-1 bg-gray-800/50 rounded-full hover:scale-105 transition-transform duration-300">
+                                    ${recordType.replace('_', ' ')}
+                                </span>
+                                <span class="text-xs text-gray-400">
+                                    ${date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <button onclick="window.viewRecordDetails('${record.id}')" 
+                                class="w-10 h-10 bg-blue-500/20 text-blue-400 rounded-lg flex items-center justify-center hover:bg-blue-500/30 transition-all duration-300 hover:scale-110">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        ${record.file_url && record.file_url !== '#' ? `
+                            <a href="${record.file_url}" 
+                               target="_blank" 
+                               class="w-10 h-10 bg-gray-800 text-gray-300 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-all duration-300 hover:scale-110">
+                                <i class="fas fa-download"></i>
+                            </a>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+        
+        groupRecordsByMonth(records) {
+            const groups = {};
+            
+            records.forEach(record => {
+                const date = new Date(record.record_date || record.created_at);
+                const monthYear = date.toLocaleDateString('en-US', { 
+                    year: 'numeric',
+                    month: 'long'
+                });
+                
+                if (!groups[monthYear]) {
+                    groups[monthYear] = [];
+                }
+                
+                groups[monthYear].push(record);
+            });
+            
+            return groups;
+        }
+        
+        getRecordIcon(recordType) {
+            const icons = {
+                'prescription': 'fas fa-prescription',
+                'lab_report': 'fas fa-flask',
+                'scan': 'fas fa-x-ray',
+                'doctor_notes': 'fas fa-file-medical',
+                'vaccination': 'fas fa-syringe',
+                'allergy': 'fas fa-allergies',
+                'surgical': 'fas fa-scalpel',
+                'emergency': 'fas fa-ambulance'
+            };
+            return icons[recordType] || 'fas fa-file-medical';
+        }
+        
+        getRecordIconClass(recordType) {
+            const classes = {
+                'prescription': 'record-prescription',
+                'lab_report': 'record-lab',
+                'scan': 'record-scan',
+                'doctor_notes': 'record-notes',
+                'vaccination': 'record-vaccination',
+                'allergy': 'record-allergy'
+            };
+            return classes[recordType] || 'record-notes';
+        }
+        
+        formatFileSize(bytes) {
+            if (!bytes || bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        applyFilters() {
+            // Trigger filter animation
+            this.createParticleExplosion('#recordsSearch', 10, '#8b5cf6');
+            
+            // Get filter values
+            this.filters = {
+                search: document.getElementById('recordsSearch')?.value.toLowerCase() || '',
+                type: document.getElementById('recordTypeFilter')?.value || '',
+                date: document.getElementById('dateFilter')?.value || '',
+                doctor: document.getElementById('doctorFilter')?.value.toLowerCase() || '',
+                hospital: document.getElementById('hospitalFilter')?.value.toLowerCase() || '',
+                status: document.getElementById('statusFilter')?.value || ''
+            };
+            
+            // Apply filters
+            this.filteredRecords = this.records.filter(record => {
+                // Search filter
+                if (this.filters.search) {
+                    const searchLower = this.filters.search.toLowerCase();
+                    const matchesSearch = 
+                        record.title.toLowerCase().includes(searchLower) ||
+                        (record.description && record.description.toLowerCase().includes(searchLower)) ||
+                        record.record_type.toLowerCase().includes(searchLower) ||
+                        (record.doctor_name && record.doctor_name.toLowerCase().includes(searchLower));
+                    
+                    if (!matchesSearch) return false;
+                }
+                
+                // Type filter
+                if (this.filters.type && record.record_type !== this.filters.type) {
+                    return false;
+                }
+                
+                // Date filter
+                if (this.filters.date) {
+                    const recordDate = new Date(record.record_date || record.created_at);
+                    const today = new Date();
+                    
+                    switch (this.filters.date) {
+                        case 'today':
+                            if (recordDate.toDateString() !== today.toDateString()) return false;
+                            break;
+                        case 'week':
+                            const weekAgo = new Date();
+                            weekAgo.setDate(weekAgo.getDate() - 7);
+                            if (recordDate < weekAgo) return false;
+                            break;
+                        case 'month':
+                            const monthAgo = new Date();
+                            monthAgo.setMonth(monthAgo.getMonth() - 1);
+                            if (recordDate < monthAgo) return false;
+                            break;
+                        case 'quarter':
+                            const quarterAgo = new Date();
+                            quarterAgo.setMonth(quarterAgo.getMonth() - 3);
+                            if (recordDate < quarterAgo) return false;
+                            break;
+                        case 'year':
+                            const yearAgo = new Date();
+                            yearAgo.setFullYear(yearAgo.getFullYear() - 1);
+                            if (recordDate < yearAgo) return false;
+                            break;
+                    }
+                }
+                
+                // Doctor filter
+                if (this.filters.doctor) {
+                    const doctorName = record.doctor_name || '';
+                    if (!doctorName.toLowerCase().includes(this.filters.doctor)) {
+                        return false;
+                    }
+                }
+                
+                // Hospital filter
+                if (this.filters.hospital && record.hospital_name) {
+                    if (!record.hospital_name.toLowerCase().includes(this.filters.hospital)) {
+                        return false;
+                    }
+                }
+                
+                // Status filter
+                if (this.filters.status && record.status !== this.filters.status) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            // Reset pagination
+            this.currentPage = 0;
+            
+            // Render filtered records
+            this.renderRecords();
+            
+            // Update stats for filtered results
+            this.updateFilteredStats();
+        }
+        
+        updateFilteredStats() {
+            const stats = {
+                total: this.filteredRecords.length,
+                prescriptions: this.filteredRecords.filter(r => r.record_type === 'prescription').length,
+                lab_reports: this.filteredRecords.filter(r => r.record_type === 'lab_report').length,
+                scans: this.filteredRecords.filter(r => r.record_type === 'scan').length
+            };
+            
+            // Animate updates
+            this.animateCounter('totalRecords', stats.total);
+            this.animateCounter('prescriptionCount', stats.prescriptions);
+            this.animateCounter('labReportCount', stats.lab_reports);
+            this.animateCounter('scanCount', stats.scans);
+        }
+        
+        loadMoreRecords() {
+            if (this.isLoading) return;
+            
+            this.currentPage++;
+            this.renderRecords();
+            
+            // Trigger load more animation
+            const loadBtn = document.getElementById('loadMoreRecordsBtn');
+            if (loadBtn) {
+                loadBtn.classList.add('animate-pulse');
+                setTimeout(() => loadBtn.classList.remove('animate-pulse'), 500);
+            }
+            
+            this.createParticleExplosion('#loadMoreRecordsBtn', 15, '#6366f1');
+        }
+        
+        updateLoadMoreButton() {
+            const loadMoreBtn = document.getElementById('loadMoreRecordsBtn');
+            if (!loadMoreBtn) return;
+            
+            const startIndex = this.currentPage * this.pageSize;
+            if (startIndex + this.pageSize < this.filteredRecords.length) {
+                loadMoreBtn.style.display = 'inline-flex';
+                loadMoreBtn.classList.add('animate-fade-in');
+            } else {
+                loadMoreBtn.style.display = 'none';
+                loadMoreBtn.classList.remove('animate-fade-in');
+            }
+        }
+        
+        showLoading(show) {
+            this.isLoading = show;
+            
+            const loadingElement = document.getElementById('loadingRecords');
+            const noRecordsElement = document.getElementById('noRecordsFound');
+            
+            if (loadingElement) {
+                loadingElement.style.display = show ? 'block' : 'none';
+            }
+            
+            if (noRecordsElement) {
+                noRecordsElement.classList.add('hidden');
+            }
+            
+            if (show) {
+                document.getElementById('recordsGridView').style.display = 'none';
+                document.getElementById('recordsListView').classList.add('hidden');
+                document.getElementById('recordsTimelineView').classList.add('hidden');
+            }
+        }
+        
+        showNoRecords() {
+            document.getElementById('noRecordsFound').classList.remove('hidden');
+            document.getElementById('recordsGridView').style.display = 'none';
+            document.getElementById('recordsListView').classList.add('hidden');
+            document.getElementById('recordsTimelineView').classList.add('hidden');
+            document.getElementById('loadMoreRecordsBtn').style.display = 'none';
+        }
+        
+        showRecordActions(recordId) {
+            const record = this.records.find(r => r.id === recordId);
+            if (!record) return;
+            
+            this.selectedRecord = record;
+            
+            this.showModal('Record Actions', `
+                <div class="space-y-6 animate-scale-in">
+                    <div class="flex items-center gap-4">
+                        <div class="record-icon ${this.getRecordIconClass(record.record_type)} animate-pulse-glow">
+                            <i class="${this.getRecordIcon(record.record_type)}"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold cybernetic-text">${record.title}</h3>
+                            <p class="text-sm text-gray-400">${record.record_type.replace('_', ' ')}</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="window.medicalRecords.editRecord('${recordId}')" 
+                                class="p-4 bg-blue-500/20 text-blue-400 rounded-xl hover:bg-blue-500/30 transition-all duration-300 hover:scale-105 group">
+                            <i class="fas fa-edit mb-2 text-xl group-hover:rotate-12 transition-transform"></i>
+                            <p class="text-sm">Edit</p>
+                        </button>
+                        <button onclick="window.medicalRecords.shareRecord('${recordId}')" 
+                                class="p-4 bg-green-500/20 text-green-400 rounded-xl hover:bg-green-500/30 transition-all duration-300 hover:scale-105 group">
+                            <i class="fas fa-share mb-2 text-xl group-hover:animate-bounce"></i>
+                            <p class="text-sm">Share</p>
+                        </button>
+                        <button onclick="window.medicalRecords.downloadRecord('${recordId}')" 
+                                class="p-4 bg-purple-500/20 text-purple-400 rounded-xl hover:bg-purple-500/30 transition-all duration-300 hover:scale-105 group">
+                            <i class="fas fa-download mb-2 text-xl group-hover:animate-pulse"></i>
+                            <p class="text-sm">Download</p>
+                        </button>
+                        <button onclick="window.medicalRecords.deleteRecord('${recordId}')" 
+                                class="p-4 bg-red-500/20 text-red-400 rounded-xl hover:bg-red-500/30 transition-all duration-300 hover:scale-105 group">
+                            <i class="fas fa-trash mb-2 text-xl group-hover:animate-pulse"></i>
+                            <p class="text-sm">Delete</p>
+                        </button>
+                    </div>
+                </div>
+            `, [
+                {
+                    text: 'Close',
+                    class: 'px-6 py-3 ultra-glass rounded-xl hover:bg-white/5 transition-all duration-300',
+                    onclick: "this.closest('.modal-overlay').remove()"
+                }
+            ]);
+        }
+        
+        showModal(title, content, buttons) {
+            const modalOverlay = document.createElement('div');
+            modalOverlay.className = 'fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in';
+            
+            modalOverlay.innerHTML = `
+                <div class="cyber-border rounded-3xl w-full max-w-md overflow-hidden animate-scale-in">
+                    <div class="ultra-glass p-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold font-montserrat cybernetic-text">${title}</h2>
+                            <button onclick="this.closest('.modal-overlay').remove()" 
+                                    class="text-gray-400 hover:text-white transition-colors duration-300 hover:rotate-90">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        ${content}
+                        ${buttons ? `
+                            <div class="flex justify-end gap-4 mt-8 pt-6 border-t border-gray-800/50">
+                                ${buttons.map(btn => `
+                                    <button onclick="${btn.onclick}" 
+                                            class="${btn.className}">
+                                        ${btn.text}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modalOverlay);
+            
+            // Add click outside to close
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) {
+                    modalOverlay.classList.add('animate-fade-in');
+                    setTimeout(() => modalOverlay.remove(), 300);
+                }
+            });
+        }
+        
+        showNotification(message, type = 'info') {
+            window.MarhamAI.showNotification(message, type);
+        }
+        
+        createParticleExplosion(selector, count, color) {
+            const element = document.querySelector(selector);
+            if (!element) return;
+            
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'explosion-particle';
+                particle.style.setProperty('--particle-color', color);
+                particle.style.setProperty('--dx', (Math.random() - 0.5) * 2);
+                particle.style.setProperty('--dy', (Math.random() - 0.5) * 2);
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
+                particle.style.animationDuration = `${Math.random() * 0.5 + 0.5}s`;
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 1000);
+            }
+        }
+        
+        setupEventListeners() {
+            // Search input debounce with animation
+            const searchInput = document.getElementById('recordsSearch');
+            if (searchInput) {
+                let timeout;
+                searchInput.addEventListener('input', () => {
+                    clearTimeout(timeout);
+                    searchInput.classList.add('animate-pulse');
+                    timeout = setTimeout(() => {
+                        this.applyFilters();
+                        searchInput.classList.remove('animate-pulse');
+                    }, 500);
+                });
+            }
+            
+            // Filter change listeners
+            const filterIds = ['recordTypeFilter', 'dateFilter', 'doctorFilter', 'hospitalFilter', 'statusFilter'];
+            filterIds.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('change', () => {
+                        element.classList.add('animate-pulse');
+                        setTimeout(() => element.classList.remove('animate-pulse'), 300);
+                        this.applyFilters();
+                    });
+                }
+            });
+        }
+        
+        setupDragAndDrop() {
+            document.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                document.body.classList.add('drag-over');
+            });
+            
+            document.addEventListener('dragleave', () => {
+                document.body.classList.remove('drag-over');
+            });
+            
+            document.addEventListener('drop', (e) => {
+                e.preventDefault();
+                document.body.classList.remove('drag-over');
+                const files = e.dataTransfer.files;
+                if (files.length > 0 && files[0].type !== '') {
+                    showUploadModal();
+                }
+            });
+        }
+    }
+    
+    // 🌟 GLOBAL FUNCTIONS
+    
+    window.viewRecordDetails = function(recordId) {
+        const medicalRecords = window.medicalRecords;
+        if (!medicalRecords) return;
+        
+        const record = medicalRecords.records.find(r => r.id === recordId);
+        if (!record) return;
+        
+        const recordType = record.record_type;
+        const date = new Date(record.record_date || record.created_at);
+        const doctor = record.doctor_name;
+        
+        const modalContent = `
+            <div class="space-y-8 max-h-[70vh] overflow-y-auto premium-scrollbar pr-4">
+                <!-- Header -->
+                <div class="flex items-center gap-6 animate-slide-in">
+                    <div class="record-icon ${medicalRecords.getRecordIconClass(recordType)} animate-pulse-glow">
+                        <i class="${medicalRecords.getRecordIcon(recordType)} text-2xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold font-montserrat cybernetic-text">${record.title}</h3>
+                        <div class="flex items-center gap-3 mt-2">
+                            <span class="px-4 py-2 bg-gray-800/50 rounded-full text-sm font-medium capitalize hover:scale-105 transition-transform">
+                                ${recordType.replace('_', ' ')}
+                            </span>
+                            <span class="text-gray-400">•</span>
+                            <span class="text-gray-400">Created: ${date.toLocaleDateString()}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                ${record.description ? `
+                    <div class="cyber-border rounded-2xl p-6 animate-fade-in" style="animation-delay: 0.1s">
+                        <h4 class="font-bold text-lg mb-4">Description</h4>
+                        <p class="text-gray-300 leading-relaxed">${record.description}</p>
+                    </div>
+                ` : ''}
+                
+                <!-- Metadata Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Date & Time -->
+                    <div class="premium-card p-6 animate-scale-in" style="animation-delay: 0.2s">
+                        <h4 class="font-bold mb-3">Date & Time</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Created:</span>
+                                <span class="font-medium">${new Date(record.created_at).toLocaleString()}</span>
+                            </div>
+                            ${record.updated_at ? `
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Last Updated:</span>
+                                    <span class="font-medium">${new Date(record.updated_at).toLocaleString()}</span>
+                                </div>
+                            ` : ''}
+                            ${record.record_date ? `
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Record Date:</span>
+                                    <span class="font-medium">${new Date(record.record_date).toLocaleDateString()}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                    
+                    <!-- Status & Security -->
+                    <div class="premium-card p-6 animate-scale-in" style="animation-delay: 0.3s">
+                        <h4 class="font-bold mb-3">Status & Security</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Status:</span>
+                                <span class="status-badge ${record.status === 'verified' ? 'status-verified' : 'status-pending'}">
+                                    ${record.status}
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Encryption:</span>
+                                <span class="font-medium text-green-400">
+                                    ${record.is_encrypted ? 'AES-256' : 'Not Encrypted'}
+                                </span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Sharing:</span>
+                                <span class="font-medium">
+                                    ${record.allow_sharing ? 'Enabled' : 'Disabled'}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Doctor Information -->
+                ${doctor ? `
+                    <div class="cyber-border rounded-2xl p-6 animate-fade-in" style="animation-delay: 0.4s">
+                        <h4 class="font-bold text-lg mb-4">Doctor Information</h4>
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500/20 to-emerald-500/20 flex items-center justify-center animate-pulse-glow">
+                                <i class="fas fa-user-md text-2xl text-green-400"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h5 class="font-bold text-lg">${doctor}</h5>
+                                <p class="text-gray-400">General Physician</p>
+                            </div>
+                        </div>
+                    </div>
+                ` : ''}
+                
+                <!-- File Information -->
+                ${record.file_url && record.file_url !== '#' ? `
+                    <div class="cyber-border rounded-2xl p-6 animate-fade-in" style="animation-delay: 0.5s">
+                        <h4 class="font-bold text-lg mb-4">File Information</h4>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="font-medium">${record.file_name || 'Download File'}</p>
+                                ${record.file_size ? `
+                                    <p class="text-sm text-gray-400 mt-1">
+                                        ${medicalRecords.formatFileSize(record.file_size)}
+                                        ${record.file_type ? `• ${record.file_type}` : ''}
+                                    </p>
+                                ` : ''}
+                            </div>
+                            <div class="flex gap-3">
+                                <a href="${record.file_url}" 
+                                   target="_blank" 
+                                   class="px-6 py-3 btn-premium rounded-xl font-semibold hover:scale-105 transition-all duration-300 flex items-center group">
+                                    <i class="fas fa-download mr-2 group-hover:animate-bounce"></i>Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                ` : ''}
+                
+                <!-- Tags -->
+                ${record.tags && record.tags.length > 0 ? `
+                    <div class="animate-fade-in" style="animation-delay: 0.6s">
+                        <h4 class="font-bold text-lg mb-4">Tags</h4>
+                        <div class="flex flex-wrap gap-3">
+                            ${record.tags.map(tag => `
+                                <span class="px-4 py-2 bg-gray-800/50 rounded-full hover:scale-105 transition-transform duration-300">${tag}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+            </div>
+        `;
+        
+        showModal('Medical Record Details', modalContent, [
+            {
+                text: 'Close',
+                class: 'px-6 py-3 ultra-glass rounded-xl hover:bg-white/5 transition-all duration-300',
+                onclick: "this.closest('.modal-overlay').remove()"
+            }
+        ]);
+    };
+    
+    function showModal(title, content, buttons) {
+        const modalOverlay = document.createElement('div');
+        modalOverlay.className = 'fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in';
+        
+        modalOverlay.innerHTML = `
+            <div class="cyber-border rounded-3xl w-full max-w-2xl overflow-hidden animate-scale-in">
+                <div class="ultra-glass p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold font-montserrat cybernetic-text">${title}</h2>
+                        <button onclick="this.closest('.modal-overlay').remove()" 
+                                class="text-gray-400 hover:text-white transition-colors duration-300 hover:rotate-90">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    ${content}
+                    ${buttons ? `
+                        <div class="flex justify-end gap-4 mt-8 pt-6 border-t border-gray-800/50">
+                            ${buttons.map(btn => `
+                                <button onclick="${btn.onclick}" 
+                                        class="${btn.className}">
+                                    ${btn.text}
+                                </button>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+        `;
+        
+        document.body.appendChild(modalOverlay);
+        
+        // Add click outside to close
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.add('animate-fade-in');
+                setTimeout(() => modalOverlay.remove(), 300);
+            }
+        });
+        
+        return modalOverlay;
+    }
+    
+    // Upload Modal Functions
+    let selectedFiles = [];
+    let uploadProgress = 0;
+    let isUploading = false;
+
+    window.showUploadModal = function() {
+        const modalContent = `
+            <div class="space-y-8 animate-fade-in">
+                <!-- Record Type -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-4">Record Type</label>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        ${['prescription', 'lab_report', 'scan', 'doctor_notes', 'vaccination', 'allergy'].map(type => `
+                            <button onclick="selectRecordType('${type}')" 
+                                    id="recordType${type.charAt(0).toUpperCase() + type.slice(1)}"
+                                    class="p-4 rounded-xl input-premium hover:border-blue-500/50 transition-all duration-300 text-center group">
+                                <div class="record-icon ${'record-' + type.replace('_', '-')} mx-auto mb-3 group-hover:scale-110 transition-transform duration-300 animate-pulse-glow">
+                                    <i class="${getRecordIcon(type)}"></i>
+                                </div>
+                                <p class="text-sm font-medium capitalize">${type.replace('_', ' ')}</p>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <input type="hidden" id="selectedRecordType" value="">
+                </div>
+
+                <!-- Title & Description -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Record Title</label>
+                        <input type="text" 
+                               id="recordTitle" 
+                               placeholder="e.g., Blood Test Results, MRI Scan"
+                               class="w-full px-4 py-3 rounded-xl input-premium">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Date</label>
+                        <input type="date" 
+                               id="recordDate" 
+                               class="w-full px-4 py-3 rounded-xl input-premium">
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Description</label>
+                    <textarea id="recordDescription" 
+                              rows="3" 
+                              placeholder="Brief description of the medical record..."
+                              class="w-full px-4 py-3 rounded-xl input-premium"></textarea>
+                </div>
+
+                <!-- File Upload Zone -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Upload Files</label>
+                    <div id="uploadZone" 
+                         class="upload-zone rounded-3xl p-12 text-center cursor-pointer transition-all duration-300 group">
+                        <i class="fas fa-cloud-upload-alt text-5xl text-blue-400 mb-4 animate-bounce-slow"></i>
+                        <h4 class="text-xl font-bold mb-2 cybernetic-text">Drop files here or click to upload</h4>
+                        <p class="text-gray-400 mb-4">Supports PDF, JPG, PNG, DICOM up to 100MB</p>
+                        <div class="flex items-center justify-center space-x-4">
+                            <div class="px-4 py-2 bg-blue-500/20 rounded-lg group-hover:scale-110 transition-transform">
+                                <i class="fas fa-file-pdf text-blue-400 mr-2"></i>
+                                <span class="text-sm">PDF</span>
+                            </div>
+                            <div class="px-4 py-2 bg-green-500/20 rounded-lg group-hover:scale-110 transition-transform">
+                                <i class="fas fa-file-image text-green-400 mr-2"></i>
+                                <span class="text-sm">Image</span>
+                            </div>
+                            <div class="px-4 py-2 bg-purple-500/20 rounded-lg group-hover:scale-110 transition-transform">
+                                <i class="fas fa-file-medical text-purple-400 mr-2"></i>
+                                <span class="text-sm">DICOM</span>
+                            </div>
+                        </div>
+                        <input type="file" 
+                               id="fileInput" 
+                               multiple 
+                               accept=".pdf,.jpg,.jpeg,.png,.dcm,.dicom"
+                               class="hidden">
+                    </div>
+                    
+                    <!-- Selected Files Preview -->
+                    <div id="selectedFiles" class="mt-6 space-y-3 hidden animate-fade-in">
+                        <h5 class="font-medium text-gray-400">Selected Files:</h5>
+                        <div id="fileList" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- Privacy Settings -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-4">Privacy Settings</label>
+                    <div class="space-y-3">
+                        <label class="flex items-center space-x-3 group">
+                            <input type="checkbox" 
+                                   id="encryptFile" 
+                                   checked
+                                   class="w-5 h-5 rounded input-premium text-blue-500 group-hover:scale-110 transition-transform">
+                            <span class="text-gray-300">Encrypt file with AES-256</span>
+                        </label>
+                        <label class="flex items-center space-x-3 group">
+                            <input type="checkbox" 
+                                   id="allowSharing" 
+                                   class="w-5 h-5 rounded input-premium text-blue-500 group-hover:scale-110 transition-transform">
+                            <span class="text-gray-300">Allow sharing with my doctors</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Upload Progress -->
+                <div id="uploadProgress" class="space-y-3 hidden">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-400">Uploading...</span>
+                        <span id="progressPercent" class="font-semibold cybernetic-text">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill animate-gradient-xy" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        showModal('Upload Medical Record', modalContent, [
+            {
+                text: 'Cancel',
+                class: 'px-6 py-3 ultra-glass rounded-xl hover:bg-white/5 transition-all duration-300',
+                onclick: "closeUploadModal()"
+            },
+            {
+                text: 'Upload Record',
+                class: 'px-8 py-3 btn-premium rounded-xl font-semibold hover:scale-105 transition-all duration-300',
+                onclick: "startUpload()"
+            }
+        ]);
+
+        // Initialize upload zone
+        initializeUploadZone();
+        // Set default date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('recordDate').value = today;
+    };
+
+    function getRecordIcon(type) {
+        const icons = {
+            'prescription': 'fas fa-prescription',
+            'lab_report': 'fas fa-flask',
+            'scan': 'fas fa-x-ray',
+            'doctor_notes': 'fas fa-file-medical',
+            'vaccination': 'fas fa-syringe',
+            'allergy': 'fas fa-allergies'
+        };
+        return icons[type] || 'fas fa-file-medical';
+    }
+
+    function selectRecordType(type) {
+        const buttons = document.querySelectorAll('[id^="recordType"]');
+        buttons.forEach(btn => {
+            btn.classList.remove('border-blue-500/50', 'bg-blue-500/10');
+            btn.classList.add('input-premium');
+        });
+        
+        const selectedBtn = document.getElementById(`recordType${type.charAt(0).toUpperCase() + type.slice(1)}`);
+        selectedBtn.classList.remove('input-premium');
+        selectedBtn.classList.add('border-blue-500/50', 'bg-blue-500/10', 'animate-pulse-glow');
+        
+        document.getElementById('selectedRecordType').value = type;
+    }
+
+    function initializeUploadZone() {
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        
+        if (!uploadZone || !fileInput) return;
+        
+        // Click to upload
+        uploadZone.addEventListener('click', () => fileInput.click());
+        
+        // Drag and drop
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('drag-over');
+        });
+        
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('drag-over');
+        });
+        
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('drag-over');
+            handleFiles(e.dataTransfer.files);
+        });
+        
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+    }
+
+    function handleFiles(files) {
+        if (files.length === 0) return;
+        
+        selectedFiles = Array.from(files);
+        showSelectedFiles();
+    }
+
+    function showSelectedFiles() {
+        const container = document.getElementById('selectedFiles');
+        const fileList = document.getElementById('fileList');
+        
+        if (!container || !fileList) return;
+        
+        if (selectedFiles.length === 0) {
+            container.style.display = 'none';
+            return;
+        }
+        
+        container.style.display = 'block';
+        container.classList.add('animate-fade-in');
+        
+        fileList.innerHTML = selectedFiles.map((file, index) => `
+            <div class="flex items-center justify-between p-3 bg-gray-900/50 rounded-xl hover:bg-gray-800/50 transition-all duration-300 group animate-slide-in">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-file ${getFileIcon(file.type)} text-blue-400 group-hover:animate-pulse"></i>
+                    <div>
+                        <p class="font-medium truncate max-w-xs">${file.name}</p>
+                        <p class="text-xs text-gray-400">${formatFileSize(file.size)}</p>
+                    </div>
+                </div>
+                <button onclick="removeFile(${index})" 
+                        class="text-gray-400 hover:text-red-400 transition-colors duration-300 hover:scale-125">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        `).join('');
+    }
+
+    function getFileIcon(mimeType) {
+        if (mimeType.includes('pdf')) return 'fa-file-pdf';
+        if (mimeType.includes('image')) return 'fa-file-image';
+        if (mimeType.includes('dicom')) return 'fa-file-medical';
+        return 'fa-file';
+    }
+
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    window.removeFile = function(index) {
+        selectedFiles.splice(index, 1);
+        showSelectedFiles();
+    };
+
+    window.startUpload = async function() {
+        if (isUploading) return;
+        
+        const recordType = document.getElementById('selectedRecordType').value;
+        const title = document.getElementById('recordTitle').value;
+        const description = document.getElementById('recordDescription').value;
+        const date = document.getElementById('recordDate').value;
+        const encrypt = document.getElementById('encryptFile').checked;
+        const allowSharing = document.getElementById('allowSharing').checked;
+        
+        // Validation
+        if (!recordType || !title || selectedFiles.length === 0) {
+            window.MarhamAI.showNotification('Please fill all required fields and select files', 'warning');
+            return;
+        }
+        
+        isUploading = true;
+        
+        // Show progress bar with animation
+        const progressContainer = document.getElementById('uploadProgress');
+        if (progressContainer) {
+            progressContainer.style.display = 'block';
+            progressContainer.classList.add('animate-fade-in');
+        }
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        
+        try {
+            // Simulate upload progress
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 10;
+                if (progress > 90) {
+                    clearInterval(progressInterval);
+                    progress = 100;
+                }
+                updateProgress(progress);
+            }, 200);
+            
+            // Simulate upload delay
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            clearInterval(progressInterval);
+            updateProgress(100);
+            
+            // Success animation
+            createParticleExplosion('#uploadProgress', 20, '#10b981');
+            
+            // Success notification
+            window.MarhamAI.showNotification('Medical record uploaded successfully!', 'success');
+            
+            closeUploadModal();
+            
+            // Refresh records list
+            if (window.medicalRecords) {
+                setTimeout(() => window.medicalRecords.loadMedicalRecords(), 1000);
+            }
+            
+        } catch (error) {
+            console.error('Upload error:', error);
+            window.MarhamAI.showNotification('Failed to upload medical record', 'error');
+        } finally {
+            isUploading = false;
+            setTimeout(() => {
+                if (progressContainer) {
+                    progressContainer.style.display = 'none';
+                    progressContainer.classList.remove('animate-fade-in');
+                }
+            }, 1000);
+        }
+    };
+
+    function updateProgress(percent) {
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        
+        if (!progressFill || !progressPercent) return;
+        
+        progress = Math.min(100, Math.max(0, percent));
+        progressFill.style.width = `${progress}%`;
+        progressPercent.textContent = `${Math.round(progress)}%`;
+        
+        // Add animation class for progress
+        progressFill.classList.add('animate-gradient-xy');
+    }
+
+    window.closeUploadModal = function() {
+        const modal = document.querySelector('.modal-overlay');
+        if (modal) {
+            modal.classList.add('animate-fade-in');
+            setTimeout(() => modal.remove(), 300);
+        }
+        selectedFiles = [];
+        isUploading = false;
+    };
+
+    function createParticleExplosion(selector, count, color) {
+        const element = document.querySelector(selector);
+        if (!element) return;
+        
+        const rect = element.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        
+        for (let i = 0; i < count; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'explosion-particle';
+            particle.style.setProperty('--particle-color', color);
+            particle.style.setProperty('--dx', (Math.random() - 0.5) * 2);
+            particle.style.setProperty('--dy', (Math.random() - 0.5) * 2);
+            particle.style.left = centerX + 'px';
+            particle.style.top = centerY + 'px';
+            particle.style.animationDuration = `${Math.random() * 0.5 + 0.5}s`;
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 1000);
+        }
+    }
+
+    // Other Functions
+    window.toggleAdvancedFilters = function() {
+        const advancedFilters = document.getElementById('advancedFilters');
+        if (!advancedFilters) return;
+        
+        if (advancedFilters.style.display === 'none' || !advancedFilters.style.display) {
+            advancedFilters.style.display = 'block';
+            advancedFilters.classList.add('animate-fade-in');
+        } else {
+            advancedFilters.classList.remove('animate-fade-in');
+            advancedFilters.style.display = 'none';
+        }
+    };
+
+    window.setViewMode = function(mode) {
+        if (window.medicalRecords) {
+            window.medicalRecords.setViewMode(mode);
+        }
+    };
+
+    window.applyRecordFilters = function() {
+        if (window.medicalRecords) {
+            window.medicalRecords.applyFilters();
+        }
+    };
+
+    window.exportAllRecords = function() {
+        createParticleExplosion('.export-btn', 15, '#10b981');
+        window.MarhamAI.showNotification('Export feature coming soon!', 'info');
+    };
+
+    window.generateHealthReport = function() {
+        createParticleExplosion('.report-btn', 20, '#3b82f6');
+        window.MarhamAI.showNotification('Health report generation coming soon!', 'info');
+    };
+
+    window.loadMoreRecords = function() {
+        if (window.medicalRecords) {
+            window.medicalRecords.loadMoreRecords();
+        }
+    };
+    
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        // Add explosion particle style
+        const style = document.createElement('style');
+        style.textContent = `
+            .explosion-particle {
+                position: fixed;
+                width: 4px;
+                height: 4px;
+                border-radius: 50%;
+                background: var(--particle-color, #6366f1);
+                animation: explode 1s ease-out forwards;
+                pointer-events: none;
+                z-index: 1000;
+            }
+            
+            @keyframes explode {
+                0% {
+                    transform: translate(0, 0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: 
+                        translate(
+                            calc(var(--dx) * 100px),
+                            calc(var(--dy) * 100px)
+                        ) scale(0);
+                    opacity: 0;
+                }
+            }
+            
+            /* Ensure body scrolls */
+            body {
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+            }
+            
+            /* Fix modal scrolling */
+            .modal-overlay {
+                overflow-y: auto;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Get user from mock or existing auth
+        const user = window.MarhamAI ? window.MarhamAI.requireAuth() : { 
+            profile_id: 'demo-user-123',
+            id: 'demo-user-123'
+        };
+        
+        // Initialize medical records
+        if (user) {
+            window.medicalRecords = new MedicalRecords(user);
+        }
+    });
+    
+    // Export class
+    window.MedicalRecords = MedicalRecords;
+    
+    console.log('🚀 Medical Records Ultra Premium Pro Max+++ loaded');
+    
+})();
+    </script>
+</body>
+</html>

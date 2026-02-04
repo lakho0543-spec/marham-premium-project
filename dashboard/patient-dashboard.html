@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | Health Care System</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+    
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    
+    <style>
+        .dashboard-gradient {
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.05) 0%, 
+                rgba(16, 185, 129, 0.05) 50%, 
+                rgba(245, 158, 11, 0.05) 100%);
+        }
+        
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        .quick-action {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .quick-action:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="dashboard-gradient">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <div class="sidebar glass-dark fixed inset-y-0 left-0 z-40">
+            <div class="p-6">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 mb-8">
+                    <div class="w-10 h-10 bg-gradient-premium rounded-xl flex items-center justify-center">
+                        <i class="fas fa-heartbeat text-xl text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold gradient-text">Marham AI</h1>
+                        <p class="text-xs text-gray-400">Patient Dashboard</p>
+                    </div>
+                </div>
+                
+                <!-- Patient Info -->
+                <div class="mb-8 p-4 bg-gray-800/30 rounded-xl">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 bg-gradient-premium rounded-full flex items-center justify-center">
+                            <span id="patientInitial" class="text-xl font-bold text-white">U</span>
+                        </div>
+                        <div>
+                            <h3 id="patientName" class="font-semibold">User Name</h3>
+                            <p class="text-sm text-gray-400">Patient</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center text-sm text-gray-400">
+                            <i class="fas fa-circle text-xs text-success mr-2"></i>
+                            <span>Online</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-400">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>Last login: <span id="lastLogin">Today</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="space-y-1">
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 bg-primary/20 text-primary rounded-lg">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    
+                    <a href="../features/appointments.html" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Appointments</span>
+                    </a>
+                    
+                    <a href="../features/doctor-search.html" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-search"></i>
+                        <span>Find Doctors</span>
+                    </a>
+                    
+                    <a href="../features/ai-symptom-checker.html" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Symptom Checker</span>
+                    </a>
+                    
+                    <a href="../features/prescriptions.html" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                        <span>Prescriptions</span>
+                    </a>
+                    
+                    <a href="../features/medical-records.html" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Medical Records</span>
+                    </a>
+                    
+                    <a href="#profile" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                    
+                    <a href="#settings" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                    
+                    <button data-logout class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-danger hover:bg-red-500/10 rounded-lg transition-colors w-full">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content ml-64">
+            <!-- Top Bar -->
+            <header class="glass-dark sticky top-0 z-30">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div>
+                        <h2 class="text-xl font-bold">Welcome back, <span id="welcomePatientName" class="gradient-text">User</span> 👋</h2>
+                        <p class="text-gray-400">Your health dashboard</p>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <!-- Notifications -->
+                        <button class="w-10 h-10 bg-gray-800/50 rounded-full flex items-center justify-center hover:bg-gray-800 relative">
+                            <i class="fas fa-bell"></i>
+                            <span class="absolute -top-1 -right-1 w-5 h-5 bg-danger text-xs rounded-full flex items-center justify-center">3</span>
+                        </button>
+                        
+                        <!-- Refresh -->
+                        <button id="refreshDashboard" class="w-10 h-10 bg-gray-800/50 rounded-full flex items-center justify-center hover:bg-gray-800">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        
+                        <!-- Help -->
+                        <button class="w-10 h-10 bg-gray-800/50 rounded-full flex items-center justify-center hover:bg-gray-800">
+                            <i class="fas fa-question"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="p-6">
+                <!-- Quick Actions -->
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold mb-4">Quick Actions</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <button id="aiSymptomChecker" class="quick-action premium-card p-6 text-center hover:shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-premium rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-robot text-2xl text-white"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">AI Symptom Checker</h4>
+                            <p class="text-sm text-gray-400">Check your symptoms</p>
+                        </button>
+                        
+                        <button id="findDoctors" class="quick-action premium-card p-6 text-center hover:shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-search text-2xl text-white"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">Find Doctors</h4>
+                            <p class="text-sm text-gray-400">Book appointments</p>
+                        </button>
+                        
+                        <button id="bookAppointment" class="quick-action premium-card p-6 text-center hover:shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-secondary rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-calendar-plus text-2xl text-white"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">Book Appointment</h4>
+                            <p class="text-sm text-gray-400">Schedule a visit</p>
+                        </button>
+                        
+                        <button id="viewPrescriptions" class="quick-action premium-card p-6 text-center hover:shadow-lg">
+                            <div class="w-12 h-12 bg-gradient-neon rounded-xl flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-prescription-bottle-alt text-2xl text-white"></i>
+                            </div>
+                            <h4 class="font-bold mb-2">Prescriptions</h4>
+                            <p class="text-sm text-gray-400">View medications</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left Column -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Upcoming Appointments -->
+                        <div class="premium-card p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-lg font-semibold">Upcoming Appointments</h3>
+                                <a href="../features/appointments.html" class="text-primary hover:text-primary-dark text-sm">
+                                    View All <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                            <div id="upcomingAppointments" class="space-y-4">
+                                <!-- Appointments will be loaded here -->
+                                <div class="text-center py-8">
+                                    <div class="loading-spinner mx-auto mb-4"></div>
+                                    <p class="text-gray-400">Loading appointments...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Doctors -->
+                        <div class="premium-card p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-lg font-semibold">Recent Doctors</h3>
+                                <a href="../features/doctor-search.html" class="text-primary hover:text-primary-dark text-sm">
+                                    Find More <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                            <div id="recentDoctors" class="space-y-3">
+                                <!-- Doctors will be loaded here -->
+                                <div class="text-center py-8">
+                                    <div class="loading-spinner mx-auto mb-4"></div>
+                                    <p class="text-gray-400">Loading doctors...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column -->
+                    <div class="space-y-6">
+                        <!-- Health Metrics -->
+                        <div class="premium-card p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-lg font-semibold">Health Metrics</h3>
+                                <button class="text-primary hover:text-primary-dark text-sm">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                            <div id="healthMetrics" class="space-y-4">
+                                <!-- Health metrics will be loaded here -->
+                                <div class="text-center py-8">
+                                    <div class="loading-spinner mx-auto mb-4"></div>
+                                    <p class="text-gray-400">Loading health data...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Prescriptions -->
+                        <div class="premium-card p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-lg font-semibold">Recent Prescriptions</h3>
+                                <a href="../features/prescriptions.html" class="text-primary hover:text-primary-dark text-sm">
+                                    View All <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                            <div id="recentPrescriptions" class="space-y-3">
+                                <!-- Prescriptions will be loaded here -->
+                                <div class="text-center py-8">
+                                    <div class="loading-spinner mx-auto mb-4"></div>
+                                    <p class="text-gray-400">Loading prescriptions...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Emergency Contact -->
+                        <div class="premium-card p-6 bg-gradient-danger/10 border border-danger/20">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 bg-danger/20 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-phone-alt text-danger"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-danger">Emergency Contact</h3>
+                                    <p class="text-sm text-gray-400">Medical emergencies only</p>
+                                </div>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <p class="text-sm text-gray-400">Emergency Number</p>
+                                    <p class="font-semibold">1122 / 15</p>
+                                </div>
+                                <button class="btn-danger w-full py-3">
+                                    <i class="fas fa-phone mr-2"></i>Call Emergency
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bottom Stats -->
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="premium-card p-6 text-center">
+                        <div class="text-2xl font-bold gradient-text mb-2">12</div>
+                        <div class="text-gray-400">Total Appointments</div>
+                    </div>
+                    <div class="premium-card p-6 text-center">
+                        <div class="text-2xl font-bold gradient-text-secondary mb-2">8</div>
+                        <div class="text-gray-400">Doctors Visited</div>
+                    </div>
+                    <div class="premium-card p-6 text-center">
+                        <div class="text-2xl font-bold gradient-text-premium mb-2">15</div>
+                        <div class="text-gray-400">Prescriptions</div>
+                    </div>
+                    <div class="premium-card p-6 text-center">
+                        <div class="text-2xl font-bold gradient-text-neon mb-2">98%</div>
+                        <div class="text-gray-400">Satisfaction Rate</div>
+                    </div>
+                </div>
+            </main>
+            
+            <!-- Footer -->
+            <footer class="p-6 border-t border-gray-800 text-center text-gray-400 text-sm">
+                <p>© 2024 Marham AI Ultra Premium Pro Max+++. All rights reserved. | 
+                   <a href="#privacy" class="text-primary hover:text-primary-dark">Privacy Policy</a> | 
+                   <a href="#terms" class="text-primary hover:text-primary-dark">Terms of Service</a></p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/core.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/patient.js"></script>
+</body>
+</html>

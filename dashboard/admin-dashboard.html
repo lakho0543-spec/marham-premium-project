@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Health Care System</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+    
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    
+    <style>
+        .dashboard-gradient {
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.05) 0%, 
+                rgba(16, 185, 129, 0.05) 50%, 
+                rgba(245, 158, 11, 0.05) 100%);
+        }
+        
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        .stat-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .data-table th {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #9ca3af;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .data-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .data-table tr:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+    </style>
+</head>
+<body class="dashboard-gradient">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <div class="sidebar glass-dark fixed inset-y-0 left-0 z-40">
+            <div class="p-6">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 mb-8">
+                    <div class="w-10 h-10 bg-gradient-premium rounded-xl flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-xl text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold gradient-text">Marham AI</h1>
+                        <p class="text-xs text-gray-400">Admin Dashboard</p>
+                    </div>
+                </div>
+                
+                <!-- Admin Info -->
+                <div class="mb-8 p-4 bg-gray-800/30 rounded-xl">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 bg-gradient-premium rounded-full flex items-center justify-center">
+                            <span id="adminInitial" class="text-xl font-bold text-white">A</span>
+                        </div>
+                        <div>
+                            <h3 id="adminName" class="font-semibold">Admin User</h3>
+                            <p class="text-sm text-gray-400">System Administrator</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center text-sm text-gray-400">
+                            <i class="fas fa-circle text-xs text-success mr-2"></i>
+                            <span>Administrator Access</span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-400">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>Last login: <span id="lastLogin">Today</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="space-y-1">
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 bg-primary/20 text-primary rounded-lg">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    
+                    <a href="#users" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-users"></i>
+                        <span>User Management</span>
+                        <span class="ml-auto bg-primary/20 text-primary text-xs px-2 py-1 rounded-full">1.2K</span>
+                    </a>
+                    
+                    <a href="#doctors" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-user-md"></i>
+                        <span>Doctor Management</span>
+                        <span class="ml-auto bg-warning/20 text-warning text-xs px-2 py-1 rounded-full">24</span>
+                    </a>
+                    
+                    <a href="#verifications" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Verifications</span>
+                        <span class="ml-auto bg-danger/20 text-danger text-xs px-2 py-1 rounded-full">8</span>
+                    </a>
+                    
+                    <a href="#appointments" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>All Appointments</span>
+                    </a>
+                    
+                    <a href="#reports" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports & Analytics</span>
+                    </a>
+                    
+                    <a href="#system" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-cogs"></i>
+                        <span>System Settings</span>
+                    </a>
+                    
+                    <a href="#logs" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-history"></i>
+                        <span>Activity Logs</span>
+                    </a>
+                    
+                    <a href="#support" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800/30 rounded-lg transition-colors">
+                        <i class="fas fa-headset"></i>
+                        <span>Support Tickets</span>
+                        <span class="ml-auto bg-info/20 text-info text-xs px-2 py-1 rounded-full">12</span>
+                    </a>
+                    
+                    <button data-logout class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-danger hover:bg-red-500/10 rounded-lg transition-colors w-full">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </button>
+                </nav>
+                
+                <!-- System Status -->
+                <div class="mt-8 p-4 bg-gray-800/30 rounded-xl">
+                    <h4 class="text-sm font-semibold mb-3">System Status</h4>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-gray-400">System Health</span>
+                            <span class="text-success font-semibold">98%</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-1">
+                            <div class="bg-success h-1 rounded-full" style="width: 98%"></div>
+                        </div>
+                        <div class="flex justify-between items-center text-sm mt-2">
+                            <span class="text-gray-400">Active Users</span>
+                            <span class="text-info font-semibold">247</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content ml-72">
+            <!-- Top Bar -->
+            <header class="glass-dark sticky top-0 z-30">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div>
+                        <h2 class="text-xl font-bold">Welcome, <span id="welcomeAdminName" class="gradient-text">Admin</span> 👑</h2>
+                        <p class="text-gray-400">System Administration Panel</p>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <!-- Quick Stats -->
+                        <div class="hidden md:flex items-center gap-4">
+                            <div class="text-center">
+                                <div class="text-sm text-gray-400">Server Load</div>
+                                <div class="text-lg font-semibold text-success">42%</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-sm text-gray-400">Uptime</div>
+                                <div class="text-lg font-semibold text-info">99.9%</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Notifications -->
+                        <button class="w-10 h-10 bg-gray-800/50 rounded-full flex items-center justify-center hover:bg-gray-800 relative">
+                            <i class="fas fa-bell"></i>
+                            <span class="absolute -top-1 -right-1 w-5 h-5 bg-danger text-xs rounded-full flex items-center justify-center">8</span>
+                        </button>
+                        
+                        <!-- Refresh -->
+                        <button id="refreshDashboard" class="w-10 h-10 bg-gray-800/50 rounded-full flex items-center justify-center hover:bg-gray-800">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        
+                        <!-- System Alert -->
+                        <div class="w-10 h-10 bg-success/20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-check text-success"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="p-6">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card premium-card p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-users text-primary"></i>
+                            </div>
+                            <span class="text-xs text-success bg-success/20 px-2 py-1 rounded-full">
+                                <i class="fas fa-arrow-up"></i> 5.2%
+                            </span>
+                        </div>
+                        <div class="text-2xl font-bold" id="totalUsers">1,247</div>
+                        <div class="text-gray-400">Total Users</div>
+                    </div>
+                    
+                    <div class="stat-card premium-card p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-warning/20 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-user-md text-warning"></i>
+                            </div>
+                            <span class="text-xs text-danger bg-danger/20 px-2 py-1 rounded-full">
+                                <i class="fas fa-clock"></i> 8
+                            </span>
+                        </div>
+                        <div class="text-2xl font-bold" id="pendingVerifications">8</div>
+                        <div class="text-gray-400">Pending Verifications</div>
+                    </div>
+                    
+                    <div class="stat-card premium-card p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-success/20 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-calendar-check text-success"></i>
+                            </div>
+                            <span class="text-xs text-success bg-success/20 px-2 py-1 rounded-full">
+                                <i class="fas fa-arrow-up"></i> 12%
+                            </span>
+                        </div>
+                        <div class="text-2xl font-bold" id="todaysAppointments">48</div>
+                        <div class="text-gray-400">Today's Appointments</div>
+                    </div>
+                    
+                    <div class="stat-card premium-card p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-info/20 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-heartbeat text-info"></i>
+                            </div>
+                            <span class="text-xs text-success bg-success/20 px-2 py-1 rounded-full">
+                                <i class="fas fa-check"></i> 98%
+                            </span>
+                        </div>
+                        <div class="text-2xl font-bold" id="systemHealth">98%</div>
+                        <div class="text-gray-400">System Health</div>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left Column -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- User Growth Chart -->
+                        <div class="premium-card p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-lg font-semibold">User Growth Analytics</h3>
+                                <select class="input-premium text-sm py-1">
+                                    <option>Last 30 days</option>
+                                    <option>Last 3 months</option>
+                                    <option>Last year</option>
+                                </select>
+                            </div>
+                            <div class="h-64">
+                                <canvas id="userGrowthChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Pending Verifications -->
+                        <div class="premium-card p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-lg font-semibold">Pending Doctor Verifications</h3>
+                                <a href="#verifications" class="text-primary hover:text-primary-dark text-sm">
+                                    View All <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                            <div id="pendingVerificationsList" class="space-y-4">
+                                <!-- Verifications will be loaded here -->
+                                <div class="text-center py-8">
+                                    <div class="loading-spinner mx-auto mb-4"></div>
+                                    <p class="text-gray-400">Loading verifications...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column -->
+                    <div class="space-y-6">
+                        <!-- System Metrics -->
+                        <div class="premium-card p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-lg font-semibold">System Metrics</h3>
+                                <span class="text-xs text-success bg-success/20 px-2 py-1 rounded-full">
+                                    <i class="fas fa-check"></i> All Systems OK
+                                </span>
+                            </div>
+                            <div id="systemMetrics" class="space-y-4">
+                                <!-- Metrics will be loaded here -->
+                                <div class="text-center py-8">
+                                    <div class="loading-spinner mx-auto mb-4"></div>
+                                    <p class="text-gray-400">Loading metrics...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Activity -->
+                        <div class="premium-card p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-lg font-semibold">Recent Activity</h3>
+                                <a href="#logs" class="text-primary hover:text-primary-dark text-sm">
+                                    All Logs <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                            </div>
+                            <div id="recentActivity" class="space-y-3">
+                                <!-- Activity logs will be loaded here -->
+                                <div class="text-center py-8">
+                                    <div class="loading-spinner mx-auto mb-4"></div>
+                                    <p class="text-gray-400">Loading activity...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Admin Actions -->
+                        <div class="premium-card p-6">
+                            <h3 class="text-lg font-semibold mb-6">Quick Admin Actions</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="p-3 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors">
+                                    <i class="fas fa-user-plus mb-2"></i>
+                                    <div class="text-sm">Add User</div>
+                                </button>
+                                <button class="p-3 bg-success/10 text-success rounded-lg hover:bg-success/20 transition-colors">
+                                    <i class="fas fa-file-export mb-2"></i>
+                                    <div class="text-sm">Export Data</div>
+                                </button>
+                                <button class="p-3 bg-warning/10 text-warning rounded-lg hover:bg-warning/20 transition-colors">
+                                    <i class="fas fa-bell mb-2"></i>
+                                    <div class="text-sm">Send Alert</div>
+                                </button>
+                                <button class="p-3 bg-info/10 text-info rounded-lg hover:bg-info/20 transition-colors">
+                                    <i class="fas fa-cog mb-2"></i>
+                                    <div class="text-sm">Settings</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Users Table -->
+                <div class="mt-6 premium-card p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-semibold">Recent User Registrations</h3>
+                        <a href="#users" class="text-primary hover:text-primary-dark text-sm">
+                            Manage All Users <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Role</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center">
+                                                <span class="text-primary font-semibold">A</span>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium">Ahmed Khan</div>
+                                                <div class="text-xs text-gray-500">Patient</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-info">Patient</span>
+                                    </td>
+                                    <td>ahmed@example.com</td>
+                                    <td>
+                                        <span class="badge badge-success">Active</span>
+                                    </td>
+                                    <td>Today</td>
+                                    <td>
+                                        <button class="text-primary hover:text-primary-dark">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 bg-success/20 rounded-full flex items-center justify-center">
+                                                <span class="text-success font-semibold">D</span>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium">Dr. Sara Ahmed</div>
+                                                <div class="text-xs text-gray-500">Cardiologist</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-premium">Doctor</span>
+                                    </td>
+                                    <td>sara@example.com</td>
+                                    <td>
+                                        <span class="badge badge-warning">Pending</span>
+                                    </td>
+                                    <td>Yesterday</td>
+                                    <td>
+                                        <button class="text-primary hover:text-primary-dark mr-2">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button class="text-danger hover:text-red-300">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 bg-purple/20 rounded-full flex items-center justify-center">
+                                                <span class="text-purple font-semibold">R</span>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium">Rahim Ali</div>
+                                                <div class="text-xs text-gray-500">Patient</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-info">Patient</span>
+                                    </td>
+                                    <td>rahim@example.com</td>
+                                    <td>
+                                        <span class="badge badge-success">Active</span>
+                                    </td>
+                                    <td>2 days ago</td>
+                                    <td>
+                                        <button class="text-primary hover:text-primary-dark">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+            
+            <!-- Footer -->
+            <footer class="p-6 border-t border-gray-800 text-center text-gray-400 text-sm">
+                <p>© 2024 Marham AI Ultra Premium Pro Max+++. Administrator Access Only. | 
+                   <a href="#security" class="text-primary hover:text-primary-dark">Security Logs</a> | 
+                   <a href="#backup" class="text-primary hover:text-primary-dark">Backup Status</a></p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/core.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

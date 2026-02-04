@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Symptom Checker | Health Care System</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    
+    <style>
+        .ai-gradient {
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.05) 0%, 
+                rgba(16, 185, 129, 0.05) 50%, 
+                rgba(245, 158, 11, 0.05) 100%);
+            min-height: 100vh;
+        }
+        
+        .chat-container {
+            height: 500px;
+            overflow-y: auto;
+        }
+        
+        .ai-message {
+            max-width: 80%;
+            margin-bottom: 1.5rem;
+        }
+        
+        .ai-message.bot {
+            margin-right: auto;
+        }
+        
+        .ai-message.user {
+            margin-left: auto;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #9ca3af;
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        .severity-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .severity-low { background-color: #10b981; }
+        .severity-medium { background-color: #f59e0b; }
+        .severity-high { background-color: #ef4444; }
+    </style>
+</head>
+<body class="ai-gradient">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 bg-gradient-premium rounded-xl flex items-center justify-center">
+                        <i class="fas fa-robot text-xl text-white"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold gradient-text">AI Symptom Checker</h1>
+                </div>
+                <p class="text-gray-400">Describe your symptoms for AI-powered analysis and recommendations</p>
+            </div>
+            
+            <div class="flex gap-3 mt-4 md:mt-0">
+                <a href="../dashboard/patient-dashboard.html" class="btn-outline">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to Dashboard
+                </a>
+                <button onclick="clearChat()" class="btn-outline">
+                    <i class="fas fa-trash-alt mr-2"></i> Clear Chat
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Column: Chat Interface -->
+            <div class="lg:col-span-2">
+                <div class="premium-card p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-lg font-semibold">Chat with Marham AI</h2>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-circle text-xs text-success"></i>
+                            <span class="text-sm text-gray-400">AI Online</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Messages -->
+                    <div id="chatMessages" class="chat-container mb-6 p-4 bg-gray-900/30 rounded-xl">
+                        <!-- Welcome Message -->
+                        <div class="ai-message bot">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="w-6 h-6 bg-gradient-premium rounded-full flex items-center justify-center">
+                                    <i class="fas fa-robot text-xs text-white"></i>
+                                </div>
+                                <span class="font-semibold">Marham AI</span>
+                            </div>
+                            <div class="text-gray-300">
+                                <p class="mb-2">👋 Hello! I'm your AI health assistant.</p>
+                                <p class="mb-2">I can help you understand your symptoms and provide recommendations.</p>
+                                <p>Please describe what you're experiencing, or select symptoms from the quick list.</p>
+                            </div>
+                            <div class="text-xs text-gray-500 mt-2">Just now</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Symptoms -->
+                    <div class="mb-6">
+                        <h3 class="text-sm font-semibold mb-3 text-gray-400">Common Symptoms</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="selectQuickSymptom('headache')" 
+                                    class="px-3 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors text-sm">
+                                <i class="fas fa-brain mr-1"></i> Headache
+                            </button>
+                            <button onclick="selectQuickSymptom('fever')" 
+                                    class="px-3 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors text-sm">
+                                <i class="fas fa-thermometer-full mr-1"></i> Fever
+                            </button>
+                            <button onclick="selectQuickSymptom('cough')" 
+                                    class="px-3 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors text-sm">
+                                <i class="fas fa-lungs mr-1"></i> Cough
+                            </button>
+                            <button onclick="selectQuickSymptom('fatigue')" 
+                                    class="px-3 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors text-sm">
+                                <i class="fas fa-tired mr-1"></i> Fatigue
+                            </button>
+                            <button onclick="selectQuickSymptom('nausea')" 
+                                    class="px-3 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors text-sm">
+                                <i class="fas fa-stomach mr-1"></i> Nausea
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Input Area -->
+                    <div class="flex gap-3">
+                        <input type="text" 
+                               id="messageInput"
+                               placeholder="Describe your symptoms (e.g., 'I have a headache and fever')"
+                               class="input-premium flex-1"
+                               onkeypress="handleKeyPress(event)">
+                        <button onclick="sendMessage()" 
+                                class="btn-primary px-6">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Symptoms Summary -->
+                <div class="premium-card p-6 mt-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-lg font-semibold">Symptoms Summary</h2>
+                        <button id="analyzeBtn" 
+                                onclick="analyzeSymptoms()"
+                                class="btn-primary"
+                                disabled>
+                            <i class="fas fa-brain mr-2"></i> Analyze Symptoms
+                        </button>
+                    </div>
+                    <div id="symptomSummary" class="space-y-3">
+                        <p class="text-gray-400 text-center py-4">No symptoms added yet. Describe your symptoms above.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: AI Analysis -->
+            <div class="space-y-6">
+                <!-- AI Insights -->
+                <div class="premium-card p-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-premium rounded-xl flex items-center justify-center">
+                            <i class="fas fa-brain text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-semibold">AI Insights</h2>
+                            <p class="text-sm text-gray-400">Possible conditions</p>
+                        </div>
+                    </div>
+                    <div id="aiInsights">
+                        <div class="text-center py-8">
+                            <i class="fas fa-robot text-4xl text-gray-600 mb-3"></i>
+                            <p class="text-gray-400">Describe your symptoms to get AI insights</p>
+                            <p class="text-sm text-gray-500 mt-2">The AI will analyze your symptoms and provide possible conditions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recommended Specialists -->
+                <div class="premium-card p-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
+                            <i class="fas fa-user-md text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-semibold">Recommended Specialists</h2>
+                            <p class="text-sm text-gray-400">Based on your symptoms</p>
+                        </div>
+                    </div>
+                    <div id="recommendedSpecialists" class="space-y-3">
+                        <p class="text-gray-400 text-center py-4">Analysis pending...</p>
+                    </div>
+                </div>
+                
+                <!-- Important Information -->
+                <div class="premium-card p-6 bg-gradient-danger/10 border border-danger/20">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-danger/20 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-danger"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-danger">⚠️ Important Notice</h3>
+                            <p class="text-sm text-gray-400">Medical disclaimer</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <p class="text-sm text-gray-300">
+                            This AI symptom checker is for informational purposes only and is not a substitute for professional medical advice.
+                        </p>
+                        <div class="p-3 bg-gray-800/50 rounded-lg">
+                            <p class="text-sm text-danger font-semibold mb-1">Seek immediate medical attention if you experience:</p>
+                            <ul class="text-xs text-gray-400 space-y-1">
+                                <li>• Chest pain or pressure</li>
+                                <li>• Difficulty breathing</li>
+                                <li>• Severe bleeding</li>
+                                <li>• Sudden weakness or confusion</li>
+                            </ul>
+                        </div>
+                        <button class="btn-danger w-full py-3">
+                            <i class="fas fa-phone mr-2"></i> Call Emergency: 1122
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- How It Works -->
+        <div class="mt-8 premium-card p-6">
+            <h2 class="text-lg font-semibold mb-6">How Our AI Symptom Checker Works</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-comment-alt text-primary"></i>
+                    </div>
+                    <h4 class="font-semibold mb-2">Describe Symptoms</h4>
+                    <p class="text-sm text-gray-400">Tell us what you're experiencing in your own words</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-success/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-brain text-success"></i>
+                    </div>
+                    <h4 class="font-semibold mb-2">AI Analysis</h4>
+                    <p class="text-sm text-gray-400">Our AI analyzes symptoms against medical database</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clipboard-list text-accent"></i>
+                    </div>
+                    <h4 class="font-semibold mb-2">Get Insights</h4>
+                    <p class="text-sm text-gray-400">Receive possible conditions and recommendations</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-purple/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-md text-purple"></i>
+                    </div>
+                    <h4 class="font-semibold mb-2">Find Help</h4>
+                    <p class="text-sm text-gray-400">Connect with appropriate healthcare providers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/core.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/ai.js"></script>
+    
+    <script>
+        // Handle Enter key press
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+        
+        // Send message function
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                if (window.aiSymptomChecker) {
+                    window.aiSymptomChecker.sendMessage(message);
+                }
+                input.value = '';
+                input.focus();
+            }
+        }
+        
+        // Select quick symptom
+        function selectQuickSymptom(symptom) {
+            if (window.aiSymptomChecker) {
+                window.aiSymptomChecker.selectQuickSymptom(symptom);
+            }
+        }
+        
+        // Analyze symptoms
+        function analyzeSymptoms() {
+            if (window.aiSymptomChecker) {
+                window.aiSymptomChecker.analyzeSymptoms();
+            }
+        }
+        
+        // Clear chat
+        function clearChat() {
+            if (window.aiSymptomChecker) {
+                window.aiSymptomChecker.clearChat();
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Focus on input field
+            document.getElementById('messageInput').focus();
+            
+            // Require authentication
+            const user = window.MarhamAI.requireAuth();
+            if (!user) {
+                window.location.href = '../login.html';
+            }
+        });
+    </script>
+</body>
+</html>
